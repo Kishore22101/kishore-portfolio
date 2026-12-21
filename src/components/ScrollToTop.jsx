@@ -1,46 +1,25 @@
-import React, { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import React, { useEffect, useState } from "react";
 import { ArrowUp } from "lucide-react";
 
 export default function ScrollToTop() {
   const [visible, setVisible] = useState(false);
 
-  // Show button when scrolled beyond 300px
   useEffect(() => {
-    const handleScroll = () => {
-      setVisible(window.scrollY > 300);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setVisible(window.scrollY > 420);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Smooth scroll to top
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
+  if (!visible) return null;
 
   return (
-    <AnimatePresence>
-      {visible && (
-        <motion.div
-          key="scrollToTop"
-          initial={{ opacity: 0, y: 80 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: 80 }}
-          transition={{ duration: 0.4, ease: "easeInOut" }}
-          className="fixed bottom-8 right-8 z-50"
-        >
-          <motion.button
-            onClick={scrollToTop}
-            whileHover={{ scale: 1.15, rotate: 5 }}
-            whileTap={{ scale: 0.9 }}
-            className="p-3 md:p-4 rounded-full bg-violet-500 text-white scroll-glow shadow-lg hover:bg-fuchsia-500 transition-all duration-300 border border-violet-300/50"
-            title="Back to top"
-          >
-            <ArrowUp size={24} />
-          </motion.button>
-        </motion.div>
-      )}
-    </AnimatePresence>
+    <button
+      type="button"
+      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      aria-label="Scroll back to top"
+      className="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-[#071426]/90 backdrop-blur-md border border-ice-300/35 text-ice-300 hover:bg-ice-400 hover:text-[#02050b] transition-colors flex items-center justify-center"
+    >
+      <ArrowUp size={18} />
+    </button>
   );
 }

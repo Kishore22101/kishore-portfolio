@@ -1,129 +1,132 @@
-import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
-import { Briefcase } from "lucide-react";
+import React, { useState } from "react";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { INTERNSHIPS, GALLERY_IMAGES } from "../data/portfolioData";
+import { KineticHeading, KineticTextLine, ScrollParallaxFrame } from "../components/ScrollText";
 
 export default function Internship() {
   const reduceMotion = useReducedMotion();
-
-  const internships = [
-    {
-      title: "Data Science Intern — CODTECH IT Solutions",
-      duration: "Jan 2025 – Mar 2025",
-      desc: "Conducted data analysis using Pandas and Matplotlib, built and evaluated machine learning models, and generated insights from datasets.",
-      tech: ["Python", "Pandas", "Matplotlib", "Scikit-learn"],
-      color: "from-violet-500 to-indigo-500",
-    },
-    {
-      title: "Full Stack Web Development Intern — Edu Tantr",
-      duration: "May 2025 – July 2026",
-      desc: "Worked on front-end and back-end development, built responsive web applications, and gained real-time project experience.",
-      projectDetails: [
-        "Developed a full-featured Food Delivery App named EatzUp with login, cart, order, and payment modules.",
-        "Integrated MongoDB Atlas for cloud database storage and optimized API responses.",
-        "Implemented JWT authentication, Axios integration, and PDF invoice generation.",
-        "Used Tailwind CSS and React for a modern, responsive, and animated UI."
-      ],
-      tech: ["React", "Node.js", "Express", "MongoDB", "Tailwind CSS"],
-      color: "from-fuchsia-500 to-violet-500",
-    },
-    {
-      title: "Java Developer Intern — Codec Technologies Pvt. Ltd.",
-      duration: "Jan 2026 – Apr 2026",
-      desc: "Completed an AICTE-approved internship program, developed Java-based applications, and strengthened backend and problem-solving skills.",
-      tech: ["Java", "OOP", "Backend Development"],
-      color: "from-amber-500 to-orange-500",
-    },
-    {
-      title: "Full Stack Development Intern — CodeAlpha",
-      duration: "Jan 2026 – Feb 2026",
-      desc: "Participated in a virtual internship program, worked on full stack development tasks, and improved practical implementation skills.",
-      tech: ["HTML", "CSS", "JavaScript", "Full Stack"],
-      color: "from-emerald-500 to-teal-500",
-    },
-    {
-      title: "Artificial Intelligence Intern — Edufyi Tech Solutions",
-      duration: "Apr 2026 – Sep 2026",
-      desc: "Participating in a 6-month remote educational internship program, working on AI concepts and real-time project tasks, gaining hands-on experience in model development, data handling, and problem-solving.",
-      tech: ["Python", "Machine Learning", "AI", "Data Handling"],
-      color: "from-sky-500 to-blue-500",
-    },
-  ];
+  const [activeIndex, setActiveIndex] = useState(3);
+  const active = INTERNSHIPS[activeIndex];
 
   return (
-    <motion.section
+    <section
       id="internship"
-      className="py-20 text-center"
-      initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 34 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.1, margin: "0px 0px -10% 0px" }}
-      transition={{ duration: 0.5, ease: "easeOut" }}
+      className="relative z-10 py-24 sm:py-32 px-5 sm:px-8 lg:px-12"
     >
-      <div className="section-wrap">
-        <div className="text-center mb-12">
-          <div className="section-kicker mb-5"><span className="royal-glow-dot" />Experience</div>
-        <motion.h2
-          className="section-title text-4xl font-bold mb-5"
-          initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.45 }}
-        >
-          <Briefcase className="inline-block mr-3 text-violet-400" size={36} />
-          My Internships
-        </motion.h2>
-          <div className="royal-divider" />
-          <p className="section-subtitle">
-            Practical experience that strengthened my foundation in data science, full stack engineering, and structured project delivery.
-          </p>
-        </div>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
-          {internships.map((p, i) => (
-            <motion.div
-              key={i}
-              className={`bg-gradient-to-r ${p.color} p-[2px] rounded-2xl shadow-lg hover:shadow-2xl transition duration-300`}
-              initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 28 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.08 }}
-              transition={{ delay: i * 0.08, duration: 0.42 }}
-            >
-              <div className="glass-panel royal-surface royal-hover rounded-2xl p-6 h-full flex flex-col justify-between text-left">
-                <div>
-                  <div className="section-kicker text-xs mb-4">Internship Experience</div>
-                  <h3 className="text-2xl font-semibold text-violet-200 mb-2">
-                    {p.title}
-                  </h3>
-                  <p className="text-sm text-violet-100/60 mb-3">
-                    {p.duration}
-                  </p>
-                  <p className="text-violet-100/80 mb-3 leading-relaxed">
-                    {p.desc}
-                  </p>
-
-                  {p.projectDetails && (
-                    <ul className="text-violet-100/75 list-disc list-inside mb-4 space-y-1">
-                      {p.projectDetails.map((detail, j) => (
-                        <li key={j} className="leading-snug">{detail}</li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-
-                <div className="flex flex-wrap gap-2 mt-3">
-                  {p.tech.map((tech, tIndex) => (
-                    <span
-                      key={tIndex}
-                      className="chip px-3 py-1 rounded-full text-xs font-medium"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
+      <div className="w-full max-w-[1440px] mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-start">
+          {/* Staggered dark-blue editorial media collage with multi-depth scroll parallax */}
+          <div className="lg:col-span-7 grid grid-cols-12 gap-4 sm:gap-5 items-start">
+            <ScrollParallaxFrame offsetY={34} className="col-span-7">
+              <div className="overflow-hidden bg-navy-900">
+                <img
+                  src={GALLERY_IMAGES.java}
+                  alt="Minimalist dark blue glass architecture symbolizing Java backend engineering"
+                  referrerPolicy="no-referrer"
+                  className="w-full aspect-[4/3] object-cover opacity-90 hover:scale-[1.03] transition-transform duration-500"
+                />
               </div>
-            </motion.div>
-          ))}
+            </ScrollParallaxFrame>
+
+            <ScrollParallaxFrame offsetY={58} className="col-span-5 mt-8 sm:mt-14">
+              <div className="overflow-hidden bg-navy-900">
+                <img
+                  src={GALLERY_IMAGES.workspace}
+                  alt="Minimalist dark laptop workspace illuminated by light-blue display glow"
+                  referrerPolicy="no-referrer"
+                  className="w-full aspect-[3/4] object-cover opacity-90 hover:scale-[1.03] transition-transform duration-500"
+                />
+              </div>
+            </ScrollParallaxFrame>
+
+            <ScrollParallaxFrame offsetY={22} className="col-span-8 col-start-2 -mt-6 sm:-mt-10">
+              <div className="overflow-hidden bg-navy-900">
+                <img
+                  src={GALLERY_IMAGES.aiWave}
+                  alt="Abstract glowing light-blue topographic particle mesh representing AI and data science"
+                  referrerPolicy="no-referrer"
+                  className="w-full aspect-[16/10] object-cover opacity-95 hover:scale-[1.03] transition-transform duration-500"
+                />
+              </div>
+            </ScrollParallaxFrame>
+          </div>
+
+          {/* Right: Monumental INTERNSHIPS heading with kinetic scroll wipe */}
+          <div className="lg:col-span-5 flex flex-col">
+            <KineticHeading
+              as="h2"
+              drift={38}
+              className="section-display-heading text-[clamp(3.2rem,8vw,6.5rem)] mb-8"
+            >
+              Internships
+            </KineticHeading>
+
+            <div className="space-y-1 mb-10" role="tablist" aria-label="Internship organizations">
+              {INTERNSHIPS.map((item, idx) => {
+                const isSelected = idx === activeIndex;
+                return (
+                  <KineticTextLine key={item.company} delay={idx * 0.04}>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={isSelected}
+                      onClick={() => setActiveIndex(idx)}
+                      onMouseEnter={() => setActiveIndex(idx)}
+                      className={`w-full text-left py-2.5 flex items-baseline justify-between gap-4 hairline-bottom transition-colors ${
+                        isSelected
+                          ? "text-ice-300 border-ice-300/60"
+                          : "text-steel-200 hover:text-steel-100"
+                      }`}
+                    >
+                      <span className="text-lg sm:text-xl font-medium">
+                        {item.company}
+                      </span>
+                      <span className="text-xs font-mono tabular-nums text-steel-400 shrink-0">
+                        {item.duration}
+                      </span>
+                    </button>
+                  </KineticTextLine>
+                );
+              })}
+            </div>
+
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={active.company}
+                initial={reduceMotion ? { opacity: 1 } : { opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+                className="surface-glow-panel p-6 rounded-xl"
+              >
+                <p className="text-xs text-ice-300 font-medium mb-1">
+                  {active.role}
+                </p>
+                <p className="text-xs font-mono tabular-nums text-steel-400 mb-4">
+                  {active.company} · {active.duration}
+                </p>
+                <p className="text-sm sm:text-base text-steel-200 leading-relaxed mb-4">
+                  {active.desc}
+                </p>
+
+                {active.highlights && (
+                  <ul className="space-y-1.5 text-sm text-steel-300 mb-4 list-disc list-inside">
+                    {active.highlights.map((h) => (
+                      <li key={h} className="leading-snug">
+                        {h}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                <p className="text-xs text-steel-400 pt-3 hairline-top">
+                  {active.tech.join(" · ")}
+                </p>
+              </motion.div>
+            </AnimatePresence>
+          </div>
         </div>
       </div>
-    </motion.section>
+    </section>
   );
 }

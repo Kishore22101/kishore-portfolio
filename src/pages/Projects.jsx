@@ -1,118 +1,219 @@
-import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
-import { Code, ExternalLink, Github } from "lucide-react";
+import React, { useState, useRef, useEffect } from "react";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Github, X } from "lucide-react";
+import { PROJECTS } from "../data/portfolioData";
+import { KineticWordReveal, KineticTextLine } from "../components/ScrollText";
 
 export default function Projects() {
   const reduceMotion = useReducedMotion();
+  const scrollRef = useRef(null);
+  const [selected, setSelected] = useState(null);
 
-  const projects = [
-    {
-      title: "EatzUp — Full Stack Food Delivery App",
-      desc: "A complete food ordering platform with login, cart, order, payment, and PDF invoice generation. Built with MERN stack and a modern, responsive UI.",
-      video: "https://eatzup.vercel.app/",
-      github: "https://github.com/Kishore22101/Food-Delivery-App",
-      tech: ["React", "Node.js", "Express", "MongoDB", "Tailwind CSS"],
-      color: "from-violet-500 to-fuchsia-500",
-    },
-  ];
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === "Escape") setSelected(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  const nudgeScroll = (dir) => {
+    if (!scrollRef.current) return;
+    scrollRef.current.scrollBy({
+      left: dir * 420,
+      behavior: reduceMotion ? "auto" : "smooth",
+    });
+  };
 
   return (
-    <motion.section
+    <section
       id="projects"
-      className="py-20 text-center"
-      initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.1, margin: "0px 0px -10% 0px" }}
-      transition={{ duration: 0.5, ease: "easeOut" }}
+      className="relative z-10 py-24 sm:py-32"
     >
-      <div className="section-wrap">
-        <div className="text-center mb-12">
-          <div className="section-kicker mb-5"><span className="royal-glow-dot" />Selected Work</div>
-        <motion.h2
-          initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.5 }}
-          className="section-title text-4xl font-bold mb-5"
-        >
-          <Code className="inline-block mr-3 text-violet-400" size={36} />
-          Featured Projects
-        </motion.h2>
-          <div className="royal-divider" />
-          <p className="section-subtitle">
-            A focused presentation of project work that reflects my technical approach, interface quality, and application structure.
-          </p>
+      {/* Heading row mirroring CASES / SELECTED WORK */}
+      <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 mb-10 flex flex-wrap items-end justify-between gap-6">
+        <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2">
+          <KineticWordReveal
+            text="Projects"
+            as="h2"
+            className="section-display-heading text-[clamp(3.6rem,9vw,7.4rem)]"
+          />
+          <KineticTextLine delay={0.14}>
+            <span className="font-display font-bold text-lg sm:text-2xl uppercase tracking-wider text-steel-400">
+              Selected Work
+            </span>
+          </KineticTextLine>
         </div>
 
-        <div className="flex justify-center">
-          {projects.map((proj, index) => (
-            <motion.div
-              key={index}
-              initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 32 }}
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => nudgeScroll(-1)}
+            aria-label="Scroll projects left"
+            className="w-11 h-11 rounded-full border border-ice-300/30 hover:border-ice-300 text-steel-200 hover:text-ice-300 flex items-center justify-center transition-colors"
+          >
+            <ArrowLeft size={18} />
+          </button>
+          <button
+            type="button"
+            onClick={() => nudgeScroll(1)}
+            aria-label="Scroll projects right"
+            className="w-11 h-11 rounded-full border border-ice-300/30 hover:border-ice-300 text-steel-200 hover:text-ice-300 flex items-center justify-center transition-colors"
+          >
+            <ArrowRight size={18} />
+          </button>
+        </div>
+      </div>
+
+      {/* Horizontal Showcase Strip */}
+      <div
+        ref={scrollRef}
+        className="w-full overflow-x-auto no-scrollbar px-5 sm:px-8 lg:px-12 pb-6"
+      >
+        <div className="flex gap-5 sm:gap-6 w-max">
+          {PROJECTS.map((project, idx) => (
+            <motion.button
+              key={project.id}
+              type="button"
+              onClick={() => setSelected(project)}
+              initial={reduceMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.08 }}
-              transition={{ delay: index * 0.06, duration: 0.42 }}
-              whileHover={{ scale: 1.03 }}
-              className={`w-full md:w-2/3 lg:w-1/2 p-[2px] rounded-2xl shadow-lg bg-gradient-to-r ${proj.color} transform hover:shadow-2xl transition-all duration-300`}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.45, delay: idx * 0.06 }}
+              className="group text-left w-[82vw] sm:w-[400px] lg:w-[460px] shrink-0 focus-visible:outline-none"
             >
-              <div className="glass-panel royal-surface royal-hover rounded-2xl p-8 text-violet-50 text-left">
-                <div className="section-kicker text-xs mb-5">Case Study</div>
-                <h3 className="text-2xl font-semibold mb-3">{proj.title}</h3>
+              <div className="relative overflow-hidden bg-navy-900 aspect-[16/10] mb-4 border border-steel-800 group-hover:border-ice-300/50 transition-colors">
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover opacity-90 group-hover:scale-[1.04] transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#02050b]/85 via-transparent to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
+                  <span className="text-xs font-mono tabular-nums text-ice-200">
+                    {project.category} · {project.year}
+                  </span>
+                  <span className="w-8 h-8 rounded-full bg-[#02050b]/70 border border-ice-300/40 flex items-center justify-center text-ice-300 group-hover:bg-ice-400 group-hover:text-[#02050b] transition-colors">
+                    <ArrowUpRight size={15} />
+                  </span>
+                </div>
+              </div>
 
-                <p className="text-base text-violet-100/80 mb-5 leading-relaxed">{proj.desc}</p>
+              <h3 className="font-display font-bold text-2xl sm:text-3xl uppercase tracking-tight text-steel-100 group-hover:text-ice-300 transition-colors mb-1.5">
+                {project.title}
+              </h3>
+              <p className="text-sm text-steel-400 line-clamp-2 leading-relaxed">
+                {project.desc}
+              </p>
+            </motion.button>
+          ))}
+        </div>
+      </div>
 
-                <div className="grid gap-4 sm:grid-cols-2 mb-6">
-                  <div className="info-card royal-hover rounded-2xl p-4">
-                    <p className="meta-label mb-2">Architecture</p>
-                    <p className="meta-value text-sm">Full stack application with modular backend logic and API-driven interactions</p>
+      {/* Fullscreen Case Study Lightbox Modal */}
+      <AnimatePresence>
+        {selected && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={() => setSelected(null)}
+            className="fixed inset-0 z-[80] bg-black/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+          >
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label={selected.title}
+              initial={reduceMotion ? { opacity: 1 } : { opacity: 0, y: 24, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 12, scale: 0.97 }}
+              transition={{ duration: 0.26, ease: [0.16, 1, 0.3, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-3xl surface-glow-panel rounded-2xl overflow-hidden my-auto"
+            >
+              <div className="relative aspect-[16/9] bg-navy-900">
+                <img
+                  src={selected.image}
+                  alt={selected.title}
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#040a16] via-transparent to-black/30" />
+                <button
+                  type="button"
+                  onClick={() => setSelected(null)}
+                  aria-label="Close project details"
+                  className="absolute top-4 right-4 w-10 h-10 rounded-full bg-[#02050b]/80 border border-ice-300/35 flex items-center justify-center text-steel-100 hover:border-ice-300 hover:text-ice-300 transition-colors"
+                >
+                  <X size={18} />
+                </button>
+              </div>
+
+              <div className="p-6 sm:p-8">
+                <p className="text-xs font-mono tabular-nums text-ice-300 mb-2">
+                  {selected.category} · {selected.year}
+                </p>
+                <h3 className="font-display font-bold text-3xl sm:text-5xl uppercase tracking-tight text-steel-100 mb-4 leading-[0.92]">
+                  {selected.title}
+                </h3>
+                <p className="text-base text-steel-200 leading-relaxed mb-6">
+                  {selected.desc}
+                </p>
+
+                <div className="grid sm:grid-cols-2 gap-6 py-5 hairline-top hairline-bottom mb-6">
+                  <div>
+                    <p className="text-xs uppercase tracking-wider text-steel-400 mb-2">
+                      Architecture
+                    </p>
+                    <p className="text-sm text-steel-200 leading-relaxed">
+                      {selected.architecture}
+                    </p>
                   </div>
-                  <div className="info-card royal-hover rounded-2xl p-4">
-                    <p className="meta-label mb-2">Presentation</p>
-                    <p className="meta-value text-sm">Responsive user interface with clean visual hierarchy and modern styling</p>
+                  <div>
+                    <p className="text-xs uppercase tracking-wider text-steel-400 mb-2">
+                      Presentation
+                    </p>
+                    <p className="text-sm text-steel-200 leading-relaxed">
+                      {selected.presentation}
+                    </p>
                   </div>
                 </div>
 
-                <div className="flex flex-wrap justify-start gap-2 mb-6">
-                  {proj.tech.map((t, i) => (
-                    <span
-                      key={i}
-                      className="chip px-3 py-1 rounded-full text-xs font-medium"
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
+                <p className="text-xs text-steel-400 mb-6">
+                  {selected.tech.join(" · ")}
+                </p>
 
-                <div className="flex flex-wrap justify-start gap-4">
-                  {proj.video && (
-                    <motion.a
-                      href={proj.video}
+                <div className="flex flex-wrap items-center gap-3">
+                  {selected.demo && (
+                    <a
+                      href={selected.demo}
                       target="_blank"
                       rel="noopener noreferrer"
-                      whileHover={{ scale: 1.1 }}
-                      className="btn-neon flex items-center gap-2"
+                      className="px-6 py-2.5 rounded-full bg-ice-400 hover:bg-ice-300 text-[#02050b] font-semibold text-sm inline-flex items-center gap-2 transition-colors"
                     >
-                      <ExternalLink size={18} /> Demo
-                    </motion.a>
+                      Live Demo
+                      <ArrowUpRight size={16} />
+                    </a>
                   )}
-
-                  {proj.github && (
-                    <motion.a
-                      href={proj.github}
+                  {selected.github && (
+                    <a
+                      href={selected.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      whileHover={{ scale: 1.1 }}
-                      className="btn-ghost flex items-center gap-2"
+                      className="px-6 py-2.5 rounded-full border border-ice-300/40 hover:border-ice-300 text-steel-100 text-sm inline-flex items-center gap-2 transition-colors"
                     >
-                      <Github size={18} /> Code
-                    </motion.a>
+                      <Github size={16} />
+                      Source Code
+                    </a>
                   )}
                 </div>
               </div>
             </motion.div>
-          ))}
-        </div>
-      </div>
-    </motion.section>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </section>
   );
 }

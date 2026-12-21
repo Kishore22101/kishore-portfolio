@@ -1,43 +1,44 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  // ✨ Enable dark mode manually using a class (for toggle switch)
-  darkMode: "class",
-  
   content: [
-    "./index.html",
+    "./public/index.html",
     "./src/**/*.{js,jsx,ts,tsx}",
   ],
-  
   theme: {
     extend: {
-      // 🌈 Custom animations for smooth gradient backgrounds, fades, and glowing effects
-      animation: {
-        "spin-slow": "spin 6s linear infinite",
-        "pulse-slow": "pulse 4s ease-in-out infinite",
-        "float": "float 6s ease-in-out infinite",
-        "gradient-x": "gradient-x 8s ease infinite",
-      },
-      keyframes: {
-        float: {
-          "0%, 100%": { transform: "translateY(0px)" },
-          "50%": { transform: "translateY(-20px)" },
-        },
-        "gradient-x": {
-          "0%, 100%": { "background-position": "0% 50%" },
-          "50%": { "background-position": "100% 50%" },
-        },
-      },
-      // 🎨 Custom color palette extension
       colors: {
-        primary: {
-          light: "#fde68a", // soft yellow
-          DEFAULT: "#facc15", // main yellow
-          dark: "#ca8a04", // golden shade
+        void: "#02050b",
+        abyss: "#040a16",
+        navy: {
+          950: "#050d1c",
+          900: "#071426",
+          800: "#0b1e36",
+          700: "#122b4a",
         },
-        darkbg: "#0f172a", // dark background for dark mode
+        ice: {
+          200: "#c8f6fa",
+          300: "#8eeaf0",
+          400: "#5fd1db",
+          500: "#4ab9c4",
+          600: "#2e8b99",
+        },
+        steel: {
+          100: "#f1f6f9",
+          200: "#d6e2ec",
+          300: "#a9bccd",
+          400: "#788ea3",
+          500: "#50657a",
+          700: "#1f3045",
+          800: "#111f31",
+        },
       },
       fontFamily: {
-        poppins: ["Poppins", "sans-serif"],
+        display: ['"Barlow Condensed"', "system-ui", "sans-serif"],
+        sans: ['"DM Sans"', "system-ui", "-apple-system", "sans-serif"],
+        mono: ['"IBM Plex Mono"', "ui-monospace", "monospace"],
+      },
+      animation: {
+        "spin-slow": "spin 24s linear infinite",
       },
     },
   },

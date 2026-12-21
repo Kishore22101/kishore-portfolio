@@ -1,386 +1,196 @@
 import React, { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { Menu, X, Download } from "lucide-react";
+import { PROFILE } from "../data/portfolioData";
 
-// ─── SVG Icons ────────────────────────────────────────────────────────────────
-const HomeIcon = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z" />
-    <path d="M9 21V12h6v9" />
-  </svg>
-);
-
-const AboutIcon = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-    <circle cx="12" cy="8" r="4" />
-    <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
-  </svg>
-);
-
-const InternshipIcon = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-    <rect x="2" y="7" width="20" height="14" rx="2" />
-    <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
-    <line x1="12" y1="12" x2="12" y2="16" />
-    <line x1="10" y1="14" x2="14" y2="14" />
-  </svg>
-);
-
-const ProjectsIcon = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-    <rect x="3" y="3" width="7" height="7" rx="1" />
-    <rect x="14" y="3" width="7" height="7" rx="1" />
-    <rect x="3" y="14" width="7" height="7" rx="1" />
-    <rect x="14" y="14" width="7" height="7" rx="1" />
-  </svg>
-);
-
-const CertificatesIcon = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-    <circle cx="12" cy="8" r="6" />
-    <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11" />
-  </svg>
-);
-
-const ContactIcon = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-    <rect x="2" y="4" width="20" height="16" rx="2" />
-    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-  </svg>
-);
-
-const LinkedInIcon = () => (
-  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-    <rect x="2" y="9" width="4" height="12" />
-    <circle cx="4" cy="4" r="2" />
-  </svg>
-);
-
-const GitHubIcon = () => (
-  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
-  </svg>
-);
-
-const MailSocialIcon = () => (
-  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-    <rect x="2" y="4" width="20" height="16" rx="2" />
-    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-  </svg>
-);
-
-// ─── Nav config ───────────────────────────────────────────────────────────────
 const NAV_LINKS = [
-  { name: "Home",         href: "#home",         Icon: HomeIcon },
-  { name: "About",        href: "#about",        Icon: AboutIcon },
-  { name: "Internship",   href: "#internship",   Icon: InternshipIcon },
-  { name: "Projects",     href: "#projects",     Icon: ProjectsIcon },
-  { name: "Certificates", href: "#certificates", Icon: CertificatesIcon },
-  { name: "Contact",      href: "#contact",      Icon: ContactIcon },
+  { name: "About", href: "#about" },
+  { name: "Certificates", href: "#certificates" },
+  { name: "Internships", href: "#internship" },
+  { name: "Projects", href: "#projects" },
+  { name: "Contact", href: "#contact" },
 ];
 
-const SOCIAL_LINKS = [
-  { href: "https://www.linkedin.com/in/kishore-kumar-0717542a1", Icon: LinkedInIcon, label: "LinkedIn" },
-  { href: "https://github.com/Kishore22101",                              Icon: GitHubIcon,   label: "GitHub" },
-  { href: "mailto:kishore22oct@gmail.com",                    Icon: MailSocialIcon, label: "Email" },
-];
-
-// ─── Animation variants ───────────────────────────────────────────────────────
-const drawerVariants = {
-  hidden: { x: "100%", opacity: 0 },
-  visible: {
-    x: 0,
-    opacity: 1,
-    transition: { duration: 0.3, ease: [0.25, 0.46, 0.45, 0.94] },
-  },
-  exit: {
-    x: "100%",
-    opacity: 0,
-    transition: { duration: 0.24, ease: [0.55, 0, 1, 0.45] },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, x: 20 },
-  visible: (i) => ({
-    opacity: 1,
-    x: 0,
-    transition: { delay: i * 0.05 + 0.08, duration: 0.2, ease: "easeOut" },
-  }),
-};
-
-// ─── Component ────────────────────────────────────────────────────────────────
 export default function Navbar() {
-  const [menuOpen, setMenuOpen]     = useState(false);
-  const [scrolled, setScrolled]     = useState(false);
-  const [activeSection, setActive]  = useState("Home");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState("");
 
-  // Lock scroll when drawer open
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
+    return () => {
+      document.body.style.overflow = "";
+    };
   }, [menuOpen]);
 
-  // Scroll spy
   useEffect(() => {
     const sections = NAV_LINKS.map((l) => ({
       name: l.name,
       el: document.querySelector(l.href),
     }));
-    let frame = null;
-    const tick = () => {
-      const y = window.scrollY;
-      setScrolled(y > 50);
-      let cur = "Home";
-      for (const s of sections) {
-        if (s.el && y + 150 >= s.el.offsetTop) cur = s.name;
-      }
-      setActive(cur);
-      frame = null;
+
+    let rafId = null;
+    const onScroll = () => {
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        const y = window.scrollY;
+        setScrolled(y > 60);
+        let current = "";
+        for (const s of sections) {
+          if (s.el && y + 220 >= s.el.offsetTop) {
+            current = s.name;
+          }
+        }
+        setActive(current);
+        rafId = null;
+      });
     };
-    const onScroll = () => { if (!frame) frame = requestAnimationFrame(tick); };
+
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => { window.removeEventListener("scroll", onScroll); if (frame) cancelAnimationFrame(frame); };
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, []);
 
   return (
     <>
-      {/* ── Top Navbar ─────────────────────────────────────────────────── */}
-      <motion.nav
-        initial={{ y: -80, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.7, ease: "easeOut" }}
-        className={`fixed w-full z-50 transition-all duration-500 ${
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           scrolled
-            ? "backdrop-blur-xl bg-[#090614]/85 shadow-[0_10px_30px_rgba(5,3,13,0.7)] border-b border-violet-400/20"
+            ? "bg-[#02050b]/85 backdrop-blur-md border-b border-ice-300/15"
             : "bg-transparent border-b border-transparent"
         }`}
       >
-        <div className="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
-          {/* Logo */}
-          <motion.h1
-            whileHover={{ scale: 1.07 }}
-            className="text-2xl md:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-violet-300 via-fuchsia-300 to-violet-500 cursor-pointer select-none"
+        <div className="w-full px-5 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-8">
+          {/* Zone 1: Single-line wordmark */}
+          <a
+            href="#home"
+            className="font-display font-extrabold text-xl tracking-wide uppercase text-steel-100 hover:text-ice-300 transition-colors whitespace-nowrap shrink-0"
           >
-            Kishore&nbsp;Kumar
-          </motion.h1>
+            Kishore Kumar
+          </a>
 
-          {/* Desktop links */}
-          <div className="hidden md:flex space-x-8 text-violet-100/90 font-medium">
-            {NAV_LINKS.map((link) => (
-              <motion.a
-                key={link.name}
-                href={link.href}
-                className={`relative group transition-all duration-300 ${
-                  activeSection === link.name ? "text-violet-300 font-semibold" : ""
-                }`}
-                whileHover={{ scale: 1.07 }}
-              >
-                {link.name}
-                <span
-                  className={`absolute left-0 bottom-0 h-[3px] rounded-full transition-all duration-300 ${
-                    activeSection === link.name
-                      ? "w-full bg-violet-400 shadow-md shadow-violet-500/40"
-                      : "w-0 bg-gradient-to-r from-violet-400 to-fuchsia-400 group-hover:w-full"
+          {/* Zone 2: 5 concise single-line nav links */}
+          <nav
+            aria-label="Primary navigation"
+            className="hidden md:flex items-center gap-7 text-sm font-medium text-steel-300"
+          >
+            {NAV_LINKS.map((link) => {
+              const isActive = active === link.name;
+              return (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  className={`relative py-1 transition-colors whitespace-nowrap shrink-0 ${
+                    isActive ? "text-ice-300" : "hover:text-steel-100"
                   }`}
-                />
-              </motion.a>
-            ))}
+                >
+                  {link.name}
+                  <span
+                    className={`absolute left-0 right-0 -bottom-0.5 h-px bg-ice-400 transition-transform duration-200 origin-left ${
+                      isActive ? "scale-x-100" : "scale-x-0"
+                    }`}
+                  />
+                </a>
+              );
+            })}
+          </nav>
+
+          {/* Zone 3: Single primary action */}
+          <div className="hidden md:flex items-center shrink-0">
+            <a
+              href={PROFILE.resumePath}
+              download
+              className="px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-steel-100 border border-ice-300/45 hover:border-ice-300 hover:bg-ice-400/10 rounded-full transition-colors whitespace-nowrap shrink-0 inline-flex items-center gap-1.5"
+            >
+              <Download size={13} />
+              Resume
+            </a>
           </div>
 
-          {/* Animated Hamburger → X button */}
-          <motion.button
+          {/* Mobile Menu Trigger */}
+          <button
+            type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
-            whileTap={{ scale: 0.88 }}
-            className="md:hidden relative flex flex-col justify-center items-center w-10 h-10 rounded-xl text-violet-200 hover:text-violet-300 transition-colors"
-            style={{
-              background: menuOpen ? "rgba(139,92,246,0.12)" : "transparent",
-              border: menuOpen ? "1px solid rgba(139,92,246,0.25)" : "1px solid transparent",
-              transition: "background 0.25s, border 0.25s",
-            }}
-            aria-label="Toggle navigation menu"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
+            className="md:hidden w-11 h-11 flex items-center justify-center rounded-full border border-ice-300/30 text-steel-100 hover:border-ice-300 transition-colors shrink-0"
           >
-            {/* Top line — rotates to \ */}
-            <motion.span
-              className="absolute block h-[2px] rounded-full bg-current origin-center"
-              animate={menuOpen
-                ? { rotate: 45, y: 0, width: 18, opacity: 1 }
-                : { rotate: 0, y: -6, width: 20, opacity: 1 }
-              }
-              transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
-            />
-            {/* Middle line — fades out */}
-            <motion.span
-              className="absolute block h-[2px] rounded-full bg-current origin-center"
-              animate={menuOpen
-                ? { opacity: 0, scaleX: 0 }
-                : { opacity: 1, scaleX: 1, width: 20 }
-              }
-              transition={{ duration: 0.2, ease: "easeInOut" }}
-            />
-            {/* Bottom line — rotates to / */}
-            <motion.span
-              className="absolute block h-[2px] rounded-full bg-current origin-center"
-              animate={menuOpen
-                ? { rotate: -45, y: 0, width: 18, opacity: 1 }
-                : { rotate: 0, y: 6, width: 20, opacity: 1 }
-              }
-              transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
-            />
-          </motion.button>
+            {menuOpen ? <X size={18} /> : <Menu size={18} />}
+          </button>
         </div>
-      </motion.nav>
+      </header>
 
-      {/* ── Mobile Drawer ─────────────────────────────────────────────── */}
+      {/* Mobile Drawer */}
       <AnimatePresence>
         {menuOpen && (
           <>
-            {/* Backdrop */}
             <motion.div
               key="backdrop"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.25 }}
+              transition={{ duration: 0.2 }}
               onClick={() => setMenuOpen(false)}
-              className="fixed inset-0 z-[60] bg-black/55 backdrop-blur-sm md:hidden"
+              className="fixed inset-0 z-[60] bg-black/70 backdrop-blur-sm md:hidden"
             />
-
-            {/* Drawer panel */}
             <motion.div
               key="drawer"
-              variants={drawerVariants}
-              initial="hidden"
-              animate="visible"
-              exit="exit"
-              className="fixed top-0 right-0 h-full w-[80vw] max-w-[320px] z-[70] md:hidden flex flex-col"
-              style={{
-                background: "linear-gradient(160deg, #0f0c22 0%, #090614 55%, #0c0919 100%)",
-                borderLeft: "1px solid rgba(139,92,246,0.18)",
-                boxShadow: "-10px 0 50px rgba(0,0,0,0.7)",
-              }}
+              initial={{ x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+              className="fixed top-0 right-0 bottom-0 w-[82vw] max-w-[320px] z-[70] bg-[#040a16] border-l border-ice-300/15 flex flex-col justify-between p-6 md:hidden"
             >
-              {/* ── Header ── */}
-              <div
-                className="flex items-center justify-between px-5 py-5"
-                style={{ borderBottom: "1px solid rgba(139,92,246,0.12)" }}
-              >
-                <span />
-                <motion.button
-                  onClick={() => setMenuOpen(false)}
-                  whileTap={{ scale: 0.88 }}
-                  aria-label="Close menu"
-                  className="flex items-center justify-center w-8 h-8 rounded-lg transition-colors"
-                  style={{
-                    background: "rgba(139,92,246,0.12)",
-                    border: "1px solid rgba(139,92,246,0.25)",
-                    color: "#c4b5fd",
-                  }}
-                >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
-                    <line x1="18" y1="6" x2="6" y2="18" />
-                    <line x1="6" y1="6" x2="18" y2="18" />
-                  </svg>
-                </motion.button>
-              </div>
-
-              {/* ── Profile block ── */}
-              <div
-                className="px-5 py-5"
-                style={{ borderBottom: "1px solid rgba(139,92,246,0.12)" }}
-              >
-                <p
-                  className="text-[10px] font-semibold tracking-[0.22em] uppercase mb-1.5"
-                  style={{ color: "rgba(255,255,255,0.3)" }}
-                >
-                  Portfolio
-                </p>
-                <p className="text-base font-extrabold text-white leading-snug mb-2.5">
-                  Kishore Kumar
-                </p>
-                <div className="flex items-center gap-2">
-                  <span
-                    className="w-2 h-2 rounded-full flex-shrink-0"
-                    style={{
-                      background: "#a78bfa",
-                      boxShadow: "0 0 7px rgba(167,139,250,0.7)",
-                    }}
-                  />
-                  <span
-                    className="text-sm font-medium"
-                    style={{ color: "#a78bfa" }}
-                  >
-                    Available for opportunities
+              <div>
+                <div className="flex items-center justify-between pb-6 hairline-bottom">
+                  <span className="font-display font-extrabold text-xl uppercase tracking-wide text-ice-300">
+                    Kishore Kumar
                   </span>
+                  <button
+                    type="button"
+                    onClick={() => setMenuOpen(false)}
+                    aria-label="Close navigation menu"
+                    className="w-10 h-10 flex items-center justify-center rounded-full border border-ice-300/25 text-steel-100"
+                  >
+                    <X size={18} />
+                  </button>
                 </div>
-              </div>
 
-              {/* ── Nav Links ── */}
-              <nav className="flex-1 overflow-y-auto px-3 py-3 space-y-0.5">
-                {NAV_LINKS.map((link, i) => {
-                  const isActive = activeSection === link.name;
-                  return (
-                    <motion.a
+                <nav className="mt-8 flex flex-col space-y-2" aria-label="Mobile navigation">
+                  {NAV_LINKS.map((link) => (
+                    <a
                       key={link.name}
                       href={link.href}
-                      custom={i}
-                      variants={itemVariants}
-                      initial="hidden"
-                      animate="visible"
                       onClick={() => setMenuOpen(false)}
-                      whileHover={!isActive ? { x: 4, backgroundColor: "rgba(139,92,246,0.08)" } : {}}
-                      className="flex items-center gap-4 px-4 py-3.5 rounded-xl relative transition-all duration-200"
-                      style={{
-                        color: isActive ? "#c4b5fd" : "rgba(255,255,255,0.65)",
-                        background: isActive ? "rgba(139,92,246,0.12)" : "transparent",
-                        borderLeft: isActive ? "3px solid #8b5cf6" : "3px solid transparent",
-                      }}
+                      className="font-display font-bold text-3xl uppercase tracking-tight text-steel-100 hover:text-ice-300 py-2 transition-colors"
                     >
-                      {/* Icon */}
-                      <span
-                        style={{
-                          color: isActive ? "#a78bfa" : "rgba(255,255,255,0.35)",
-                          flexShrink: 0,
-                        }}
-                      >
-                        <link.Icon />
-                      </span>
-                      {/* Label */}
-                      <span className="text-[15px] font-semibold tracking-wide">
-                        {link.name}
-                      </span>
-                    </motion.a>
-                  );
-                })}
-              </nav>
-
-              {/* ── Social Links ── */}
-              <div
-                className="px-5 py-5"
-                style={{ borderTop: "1px solid rgba(139,92,246,0.12)" }}
-              >
-                <div className="flex items-center gap-3">
-                  {SOCIAL_LINKS.map(({ href, Icon, label }) => (
-                    <motion.a
-                      key={label}
-                      href={href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={label}
-                      whileHover={{ scale: 1.1, y: -2 }}
-                      whileTap={{ scale: 0.9 }}
-                      className="flex items-center justify-center w-10 h-10 rounded-xl transition-colors"
-                      style={{
-                        background: "rgba(139,92,246,0.1)",
-                        border: "1px solid rgba(139,92,246,0.2)",
-                        color: "rgba(196,181,253,0.75)",
-                      }}
-                    >
-                      <Icon />
-                    </motion.a>
+                      {link.name}
+                    </a>
                   ))}
+                </nav>
+              </div>
+
+              <div className="pt-6 hairline-top space-y-4">
+                <a
+                  href={PROFILE.resumePath}
+                  download
+                  onClick={() => setMenuOpen(false)}
+                  className="w-full py-3 px-5 rounded-full bg-ice-400 text-[#02050b] font-semibold text-sm uppercase tracking-wider inline-flex items-center justify-center gap-2"
+                >
+                  <Download size={16} />
+                  Download Resume
+                </a>
+                <div className="flex items-center gap-5 text-sm text-steel-300">
+                  <a href={PROFILE.github} target="_blank" rel="noopener noreferrer" className="hover:text-ice-300">
+                    GitHub
+                  </a>
+                  <span aria-hidden="true" className="text-steel-500">·</span>
+                  <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-ice-300">
+                    LinkedIn
+                  </a>
                 </div>
               </div>
             </motion.div>

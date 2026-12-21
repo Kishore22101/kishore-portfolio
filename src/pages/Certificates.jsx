@@ -1,163 +1,172 @@
-import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
-import { Award, ExternalLink } from "lucide-react";
+import React, { useState, useEffect, useRef } from "react";
+import { motion, AnimatePresence, useScroll, useTransform, useReducedMotion } from "framer-motion";
+import { ArrowUpRight, X } from "lucide-react";
+import { CERTIFICATES, PROFILE } from "../data/portfolioData";
+import { KineticWordReveal, KineticTextLine } from "../components/ScrollText";
 
 export default function Certificates() {
   const reduceMotion = useReducedMotion();
+  const [selectedCert, setSelectedCert] = useState(null);
+  const stampRef = useRef(null);
 
-  const certificates = [
-    {
-      title: "Full Stack Web Development Internship & Course Completion",
-      org: "Edu Tantr",
-      link: "https://www.linkedin.com/posts/kishore-k-0717542a1_web-development-internship-activity-7357825659819216897-OUPN?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAEjnVFUB1iYleVzTu4IuG8g6X1s9YBQIM08",
-      desc: "Completed an intensive internship and full stack course using React, Node.js, Express, MongoDB, and Tailwind CSS.",
-      date: "May 2025",
-      color: "from-violet-500 to-fuchsia-500",
-    },
-    {
-      title: "AWS ML Foundations",
-      org: "AWS / Udacity",
-      link: "https://www.linkedin.com/in/kishore-kumar-0717542a1",
-      desc: "Completed the AWS Machine Learning Foundations course, covering core ML concepts, model training, and cloud-based AI services.",
-      date: "2025",
-      color: "from-orange-500 to-amber-500",
-    },
-    {
-      title: "Cloud Computing",
-      org: "NPTEL",
-      link: "https://www.linkedin.com/posts/kishore-k-0717542a1_cloudcomputing-nptel-certification-activity-7267583398762680321-jiRE?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAEjnVFUB1iYleVzTu4IuG8g6X1s9YBQIM08",
-      desc: "Covered virtualization, cloud deployment models, and distributed computing concepts.",
-      date: "Jan 2024",
-      color: "from-purple-500 to-pink-500",
-    },
-    {
-      title: "Introduction to Internet of Things",
-      org: "NPTEL",
-      link: "https://www.linkedin.com/posts/kishore-k-0717542a1_introduction-to-internet-of-things-activity-7333934063260471296-00uy?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAEjnVFUB1iYleVzTu4IuG8g6X1s9YBQIM08",
-      desc: "Learned the fundamentals of IoT, sensors, and data transmission technologies.",
-      date: "Apr 2024",
-      color: "from-indigo-500 to-blue-500",
-    },
-    {
-      title: "Java for Beginners",
-      org: "Udemy",
-      link: "https://www.linkedin.com/posts/kishore-k-0717542a1_greate-teaching-udemy-activity-7194756624442437635-JPI4?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAEjnVFUB1iYleVzTu4IuG8g6X1s9YBQIM08",
-      desc: "Learned core Java concepts including OOP, arrays, loops, and file handling.",
-      date: "Jun 2023",
-      color: "from-fuchsia-500 to-violet-500",
-    },
-    {
-      title: "Python Basic",
-      org: "Udemy",
-      link: "https://www.linkedin.com/in/kishore-kumar-0717542a1",
-      desc: "Mastered Python fundamentals including data types, functions, loops, and introductory scripting for automation and analysis.",
-      date: "2023",
-      color: "from-green-500 to-emerald-500",
-    },
-    {
-      title: "The Complete HTML Course",
-      org: "Udemy",
-      link: "https://www.linkedin.com/posts/kishore-k-0717542a1_html-webdevelopment-continuouslearning-activity-7230961175725797376-hr_a?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAEjnVFUB1iYleVzTu4IuG8g6X1s9YBQIM08",
-      desc: "Mastered HTML5 essentials and best practices for modern, semantic web design.",
-      date: "Sep 2023",
-      color: "from-violet-500 to-indigo-500",
-    },
-    {
-      title: "Swift 4.0",
-      org: "Udemy",
-      link: "https://www.linkedin.com/posts/kishore-kumar-0717542a1_swiftprogramming-iosdevelopment-swiftcertification-activity-7262007020831031296-hlxy?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAEjnVFUB1iYleVzTu4IuG8g6X1s9YBQIM08",
-      desc: "Learned Swift 4.0 programming fundamentals for iOS application development.",
-      date: "2023",
-      color: "from-red-500 to-rose-500",
-    },
-    {
-      title: "PGDCA",
-      org: "NCVET",
-      link: "https://www.linkedin.com/posts/kishore-kumar-0717542a1_pgdca-ncvte-computerapplications-activity-7399836380920725504-ugf5?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAEjnVFUB1iYleVzTu4IuG8g6X1s9YBQIM08",
-      desc: "Post Graduate Diploma in Computer Applications, covering software development, databases, and computer fundamentals.",
-      date: "2023",
-      color: "from-teal-500 to-cyan-500",
-    },
-    {
-      title: "GitHub Certificate",
-      org: "PrepInsta",
-      link: "https://www.linkedin.com/posts/kishore-kumar-0717542a1_github-activity-7334449160068153344-gkiF?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAEjnVFUB1iYleVzTu4IuG8g6X1s9YBQIM08",
-      desc: "Certified for completing GitHub fundamentals and practical version control operations.",
-      date: "Mar 2024",
-      color: "from-slate-500 to-violet-500",
-    },
-  ];
+  // Continuous scroll-linked rotation for the KK. circular stamp mirroring (OV.)
+  const { scrollYProgress } = useScroll({
+    target: stampRef,
+    offset: ["start end", "end start"],
+  });
+  const stampRotate = useTransform(scrollYProgress, [0, 1], [-45, 75]);
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === "Escape") setSelectedCert(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   return (
-    <motion.section
+    <section
       id="certificates"
-      className="py-20 text-center"
-      initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.1, margin: "0px 0px -10% 0px" }}
-      transition={{ duration: 0.5, ease: "easeOut" }}
+      className="relative z-10 py-24 sm:py-32 px-5 sm:px-8 lg:px-12"
     >
-      <div className="section-wrap">
-        <div className="text-center mb-12">
-          <div className="section-kicker mb-5"><span className="royal-glow-dot" />Credentials</div>
-        <motion.h2
-          initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.5 }}
-          className="section-title text-4xl font-bold mb-5"
-        >
-          <Award className="inline-block mr-3 text-violet-400" size={36} />
-          Certificates & Achievements
-        </motion.h2>
-          <div className="royal-divider" />
-          <p className="section-subtitle">
-            Certifications and learning milestones that support my technical profile and professional growth.
-          </p>
+      <div className="w-full max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div className="lg:col-span-8">
+          <KineticWordReveal
+            text="Certificates"
+            as="h2"
+            className="section-display-heading text-[clamp(3.2rem,8.5vw,7rem)] mb-10"
+          />
+
+          <ul className="space-y-1">
+            {CERTIFICATES.map((cert, index) => (
+              <li key={cert.title}>
+                <KineticTextLine delay={Math.min(index * 0.03, 0.24)}>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedCert(cert)}
+                    className="group w-full text-left py-2.5 sm:py-3 hairline-bottom flex items-baseline justify-between gap-4 transition-colors hover:border-ice-300/50 focus-visible:outline-none"
+                  >
+                    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 min-w-0">
+                      <span className="text-base sm:text-xl font-medium text-steel-100 group-hover:text-ice-300 transition-colors">
+                        {cert.title}
+                      </span>
+                      <span className="text-xs sm:text-sm text-steel-400">
+                        {cert.org}
+                      </span>
+                    </div>
+
+                    <div className="flex items-center gap-3 shrink-0">
+                      <span className="text-xs sm:text-sm text-steel-400 font-mono tabular-nums">
+                        {cert.date}
+                      </span>
+                      <ArrowUpRight
+                        size={16}
+                        className="text-steel-500 group-hover:text-ice-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+                      />
+                    </div>
+                  </button>
+                </KineticTextLine>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-          {certificates.map((cert, index) => (
-            <motion.a
-              key={index}
-              href={cert.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 34 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.08 }}
-              transition={{ delay: index * 0.05, duration: 0.4 }}
-              whileHover={{ scale: 1.05, rotate: 0.5 }}
-              className={`relative p-[2px] rounded-2xl shadow-xl hover:shadow-2xl bg-gradient-to-r ${cert.color} transform transition-all duration-300`}
-            >
-              <div className="glass-panel royal-surface royal-hover rounded-2xl p-6 h-full flex flex-col justify-between text-left hover:shadow-inner">
-                <div>
-                  <div className="section-kicker text-xs mb-4">Certification</div>
-                  <h3 className="text-xl font-semibold text-violet-200 mb-2">
-                    {cert.title}
-                  </h3>
-                  <p className="text-sm text-violet-100/70 mb-1 italic">
-                    {cert.org}
-                  </p>
-                  <p className="text-xs text-violet-100/60 mb-3">
-                    {cert.date}
-                  </p>
-                  <p className="text-violet-100/75 text-sm leading-relaxed">
-                    {cert.desc}
-                  </p>
-                </div>
+        {/* Right: Signature scroll-rotating circular monogram mark */}
+        <div
+          ref={stampRef}
+          className="lg:col-span-4 flex flex-col lg:items-end justify-between lg:pt-28 gap-8"
+        >
+          <motion.a
+            href="#contact"
+            aria-label="Scroll to contact section"
+            style={reduceMotion ? {} : { rotate: stampRotate }}
+            whileHover={reduceMotion ? {} : { scale: 1.07 }}
+            whileTap={{ scale: 0.96 }}
+            className="group relative w-32 h-32 sm:w-40 sm:h-40 rounded-full border-2 border-steel-100/80 hover:border-ice-300 flex items-center justify-center transition-colors duration-300 will-change-transform"
+          >
+            <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full border border-ice-300/30 flex items-center justify-center">
+              <span className="font-display font-extrabold text-4xl sm:text-5xl tracking-tighter text-steel-100 group-hover:text-ice-300 transition-colors">
+                {PROFILE.shortName}.
+              </span>
+            </div>
+          </motion.a>
 
-                <motion.span
-                  whileHover={{ scale: 1.1 }}
-                  className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-violet-300 hover:underline self-start"
-                >
-                  <ExternalLink size={16} /> View Certificate
-                </motion.span>
-              </div>
-            </motion.a>
-          ))}
+          <KineticTextLine delay={0.1}>
+            <p className="text-sm text-steel-400 max-w-xs lg:text-right leading-relaxed">
+              Ten verified credentials spanning full-stack web engineering, cloud computing, machine learning foundations, Java, and computer applications.
+            </p>
+          </KineticTextLine>
         </div>
       </div>
-    </motion.section>
+
+      {/* Certificate Detail Modal */}
+      <AnimatePresence>
+        {selectedCert && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={() => setSelectedCert(null)}
+            className="fixed inset-0 z-[80] bg-black/80 backdrop-blur-md flex items-center justify-center p-5"
+          >
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label={selectedCert.title}
+              initial={reduceMotion ? { opacity: 1 } : { opacity: 0, y: 20, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 12, scale: 0.97 }}
+              transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-lg surface-glow-panel rounded-2xl p-6 sm:p-8"
+            >
+              <div className="flex items-start justify-between gap-4 mb-6">
+                <div className="text-xs text-steel-400 flex items-center gap-2 font-mono tabular-nums">
+                  <span className="text-ice-300">{selectedCert.org}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{selectedCert.date}</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSelectedCert(null)}
+                  aria-label="Close certificate details"
+                  className="w-9 h-9 rounded-full border border-ice-300/25 flex items-center justify-center text-steel-200 hover:border-ice-300 hover:text-ice-300 transition-colors shrink-0"
+                >
+                  <X size={16} />
+                </button>
+              </div>
+
+              <h3 className="font-display font-bold text-3xl sm:text-4xl uppercase tracking-tight text-steel-100 mb-4 leading-[0.95]">
+                {selectedCert.title}
+              </h3>
+
+              <p className="text-steel-300 text-base leading-relaxed mb-8">
+                {selectedCert.desc}
+              </p>
+
+              <div className="flex items-center gap-4">
+                <a
+                  href={selectedCert.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-5 py-2.5 rounded-full bg-ice-400 hover:bg-ice-300 text-[#02050b] font-semibold text-sm inline-flex items-center gap-2 transition-colors"
+                >
+                  View Credential
+                  <ArrowUpRight size={15} />
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setSelectedCert(null)}
+                  className="px-5 py-2.5 rounded-full border border-steel-700 hover:border-ice-300/40 text-steel-300 text-sm transition-colors"
+                >
+                  Close
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </section>
   );
 }

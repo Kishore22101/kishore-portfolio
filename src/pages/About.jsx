@@ -1,152 +1,195 @@
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { GraduationCap, Languages, Sparkles, Target, User } from "lucide-react";
-
-const PROFILE_CARDS = [
-  {
-    title: "Education",
-    value: "B.Tech in Artificial Intelligence and Data Science",
-    icon: GraduationCap,
-  },
-  {
-    title: "Primary Direction",
-    value: "Java development and full stack web application engineering",
-    icon: Target,
-  },
-  {
-    title: "Communication",
-    value: "English, Tamil, and German (A1)",
-    icon: Languages,
-  },
-  {
-    title: "Approach",
-    value: "Continuous learning, disciplined execution, and clean presentation",
-    icon: Sparkles,
-  },
-];
+import {
+  PROFILE,
+  EDUCATION,
+  PROFILE_DETAILS,
+  SKILLS_COLUMN_A,
+  SKILLS_COLUMN_B,
+  FOCUS_AREAS,
+  ENGINEERING_WORKFLOWS,
+} from "../data/portfolioData";
+import { KineticHeading, KineticWordReveal, KineticTextLine } from "../components/ScrollText";
 
 export default function About() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <motion.section
+    <section
       id="about"
-      className="relative py-24 overflow-hidden"
-      initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 34 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12, margin: "0px 0px -8% 0px" }}
-      transition={{ duration: 0.55 }}
+      className="relative z-10 py-24 sm:py-32 px-5 sm:px-8 lg:px-12"
     >
-      <div className="absolute top-28 left-12 w-80 h-80 bg-violet-500/18 blur-[120px] rounded-full pointer-events-none hidden md:block" />
-      <div className="absolute bottom-28 right-12 w-80 h-80 bg-fuchsia-500/18 blur-[120px] rounded-full pointer-events-none hidden md:block" />
+      <div className="w-full max-w-[1440px] mx-auto space-y-24 sm:space-y-32">
+        {/* Band 1: About Me */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start pt-8 hairline-top">
+          <div className="lg:col-span-5">
+            <KineticTextLine>
+              <p className="text-xs uppercase tracking-[0.16em] text-ice-300 mb-3">
+                Professional Overview
+              </p>
+            </KineticTextLine>
+            <KineticWordReveal
+              text="About Me"
+              as="h2"
+              className="section-display-heading text-[clamp(3.2rem,8vw,6.4rem)] mb-8"
+            />
 
-      <div className="section-wrap">
-        <div className="text-center mb-14">
-          <div className="section-kicker mb-5"><span className="royal-glow-dot" />Professional Overview</div>
-        <motion.h2
-          className="section-title text-center text-4xl md:text-5xl mb-5"
-          initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.1 }}
-          transition={{ duration: 0.5 }}
-        >
-          <User className="inline-block mr-3 text-violet-400" size={36} />
-          About <span className="section-accent">Me</span>
-        </motion.h2>
-          <div className="royal-divider" />
-          <p className="section-subtitle">
-            A concise profile of my academic background, technical direction, and the standards I bring to software development.
-          </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-5 pt-6 hairline-top">
+              {PROFILE_DETAILS.map((item, idx) => (
+                <KineticTextLine key={item.label} delay={idx * 0.06} className="pb-4 hairline-bottom">
+                  <p className="text-xs uppercase tracking-wider text-steel-400 mb-1">
+                    {item.label}
+                  </p>
+                  <p className="text-sm sm:text-base text-steel-100 leading-snug">
+                    {item.value}
+                  </p>
+                </KineticTextLine>
+              ))}
+            </div>
+          </div>
+
+          <div className="lg:col-span-6 lg:col-start-7 space-y-6 lg:pt-10">
+            {PROFILE.bioParagraphs.map((paragraph, idx) => (
+              <KineticTextLine key={idx} delay={idx * 0.08}>
+                <p
+                  className={
+                    idx === 0
+                      ? "text-xl sm:text-2xl text-steel-100 leading-snug"
+                      : "text-base sm:text-lg text-steel-300 leading-relaxed"
+                  }
+                >
+                  {paragraph}
+                </p>
+              </KineticTextLine>
+            ))}
+
+            {/* Dedicated Education Block */}
+            <div className="pt-10 mt-10 hairline-top">
+              <KineticHeading
+                as="h3"
+                drift={24}
+                className="font-display font-bold text-3xl sm:text-4xl uppercase tracking-tight text-ice-300 mb-6"
+              >
+                Education
+              </KineticHeading>
+
+              <div className="space-y-6">
+                {EDUCATION.map((edu, idx) => (
+                  <motion.div
+                    key={edu.degree}
+                    initial={reduceMotion ? { opacity: 1 } : { opacity: 0.2, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.01 }}
+                    transition={{ duration: 0.45, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                    className="surface-glow-panel rounded-xl p-6"
+                  >
+                    <div className="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+                      <h4 className="text-lg sm:text-xl font-semibold text-steel-100">
+                        {edu.degree}
+                      </h4>
+                      <span className="text-xs font-mono tabular-nums text-ice-300">
+                        {edu.stage}
+                      </span>
+                    </div>
+                    <p className="text-sm sm:text-base text-ice-200/85 mb-2">
+                      {edu.institution}
+                    </p>
+                    <p className="text-sm text-steel-300 leading-relaxed">
+                      {edu.description}
+                    </p>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
 
-        <motion.div
-          className="relative glass-panel royal-surface rounded-3xl p-8 md:p-14"
-          initial={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.97 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true, amount: 0.1 }}
-          transition={{ duration: 0.55, ease: "easeOut" }}
-        >
-          <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr]">
-            <div>
-              <p className="text-lg text-violet-100/85 leading-relaxed mb-6">
-                I am a dedicated <span className="font-semibold text-violet-300">B.Tech</span> third-year student in <span className="font-semibold text-violet-300">Artificial Intelligence and Data Science</span> at <span className="font-semibold text-violet-300">J.N.N Institute of Engineering</span>, focused on building meaningful and dependable software.
-              </p>
-
-              <p className="text-lg text-violet-100/85 leading-relaxed mb-6">
-                I completed my Higher Secondary Education at <span className="font-semibold text-violet-300">D.V.S Reddy Higher Secondary School, Minjur</span>, where I built a disciplined academic foundation and a consistent interest in technology.
-              </p>
-
-              <p className="text-lg text-violet-100/85 leading-relaxed mb-6">
-                My strongest interests are in <span className="font-semibold text-violet-300">Java development</span> and <span className="font-semibold text-violet-300">full stack web engineering</span>. I prefer applications that combine strong logic, efficient architecture, and a polished visual finish.
-              </p>
-
-              <p className="text-lg text-violet-100/85 leading-relaxed">
-                I continue to refine my technical depth through practical projects, internships, and ongoing study of modern development tools and frameworks.
-              </p>
-            </div>
-
-            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-1">
-              {PROFILE_CARDS.map(({ title, value, icon: Icon }, index) => (
-                <motion.div
-                  key={title}
-                  initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.45, delay: index * 0.07 }}
-                  whileHover={{ y: -4 }}
-                  className="info-card royal-hover rounded-2xl p-5 text-left"
-                >
-                  <div className="w-10 h-10 rounded-xl bg-violet-500/15 border border-violet-400/20 flex items-center justify-center mb-4">
-                    <Icon size={18} className="text-violet-300" />
-                  </div>
-                  <p className="meta-label mb-2">{title}</p>
-                  <p className="meta-value text-sm leading-relaxed">{value}</p>
-                </motion.div>
-              ))}
-            </div>
+        {/* Band 2: Core Stack (mirrors INDUSTRIES 2-column wipe) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start pt-12 hairline-top">
+          <div className="lg:col-span-6 lg:col-start-3">
+            <KineticHeading
+              as="h2"
+              drift={40}
+              className="section-display-heading text-[clamp(3rem,7.5vw,6.2rem)]"
+            >
+              Core Stack
+            </KineticHeading>
           </div>
 
-          <div className="mt-12 pt-8 border-t border-violet-400/12">
-            <h3 className="text-xl font-semibold text-violet-200 mb-4">
-              Technical Skills
-            </h3>
-
-            <div className="flex flex-wrap gap-3">
-              {[
-                { name: "Java" },
-                { name: "Python", level: "basic" },
-                { name: "C" },
-                { name: "Swift", level: "basic" },
-                { name: "HTML" },
-                { name: "JavaScript" },
-                { name: "React.js", level: "basic" },
-                { name: "Node.js", level: "basic" },
-                { name: "Express.js", level: "basic" },
-                { name: "MongoDB", level: "basic" },
-                { name: "Tailwind CSS", level: "basic" },
-                { name: "GitHub" },
-              ].map(({ name, level }, i) => (
-                <motion.span
-                  key={i}
-                  initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.35, delay: i * 0.04 }}
-                  whileHover={{ scale: 1.07, y: -2 }}
-                  className="chip inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-full transition-all"
-                >
-                  {name}
-                  {level && (
-                    <span className="text-[0.65rem] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-violet-500/20 text-violet-300 border border-violet-400/25">
-                      {level}
+          <div className="lg:col-span-4 grid grid-cols-2 gap-x-8 gap-y-2 text-base sm:text-lg text-steel-200 pt-2">
+            <ul className="space-y-2">
+              {SKILLS_COLUMN_A.map((skill, idx) => (
+                <li key={skill}>
+                  <KineticTextLine delay={idx * 0.04}>
+                    <span className="inline-block hover:text-ice-300 transition-colors cursor-default">
+                      {skill}
                     </span>
-                  )}
-                </motion.span>
+                  </KineticTextLine>
+                </li>
               ))}
-            </div>
+            </ul>
+            <ul className="space-y-2">
+              {SKILLS_COLUMN_B.map((skill, idx) => (
+                <li key={skill}>
+                  <KineticTextLine delay={idx * 0.04 + 0.08}>
+                    <span className="inline-block hover:text-ice-300 transition-colors cursor-default">
+                      {skill}
+                    </span>
+                  </KineticTextLine>
+                </li>
+              ))}
+            </ul>
           </div>
-        </motion.div>
+        </div>
+
+        {/* Band 3: Focused On + Builds With (mirrors FOCUS_ & AI-DRIVEN PIPELI_ scroll wipe) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-12 pt-12 hairline-top">
+          <div className="lg:col-span-4 flex flex-col">
+            <KineticHeading
+              as="h2"
+              drift={-32}
+              className="section-display-heading text-[clamp(2.8rem,6.2vw,5rem)] mb-8"
+            >
+              Focused On
+            </KineticHeading>
+            <ul className="space-y-2 text-base sm:text-lg text-steel-200">
+              {FOCUS_AREAS.map((area, idx) => (
+                <li key={area}>
+                  <KineticTextLine delay={idx * 0.05}>
+                    <span className="inline-block hover:text-ice-300 transition-colors cursor-default">
+                      {area}
+                    </span>
+                  </KineticTextLine>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="lg:col-span-7 lg:col-start-6 flex flex-col">
+            <KineticHeading
+              as="h2"
+              drift={44}
+              className="section-display-heading text-[clamp(2.8rem,6.8vw,5.4rem)] leading-[0.88] mb-8"
+            >
+              Builds With
+              <br />
+              <span className="ice-glow-text">Modern Pipelines</span>
+            </KineticHeading>
+
+            <ul className="space-y-2 text-base sm:text-lg text-steel-200">
+              {ENGINEERING_WORKFLOWS.map((flow, idx) => (
+                <li key={flow}>
+                  <KineticTextLine delay={idx * 0.05}>
+                    <span className="inline-block hover:text-ice-300 transition-colors cursor-default">
+                      {flow}
+                    </span>
+                  </KineticTextLine>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </div>
-    </motion.section>
+    </section>
   );
 }
