@@ -2,25 +2,75 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <!-- 🧩 Favicon / Logo -->
+    <!-- Favicon -->
     <link rel="icon" type="image/png" href="%PUBLIC_URL%/assets/logo.png" />
 
     <!-- Viewport and Theme -->
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#030812" />
+    <meta name="theme-color" content="#02050b" />
 
-    <!-- SEO Meta -->
+    <!-- Primary SEO Meta -->
+    <title>Kishore Kumar — Personal Portfolio</title>
     <meta
       name="description"
-      content="Kishore Kumar — Full Stack Developer, Core Java Engineer & AI/Data Science Student. Explore projects, internships, and certifications."
+      content="Explore Kishore Kumar's interactive portfolio featuring full-stack MERN projects, Core Java engineering, AI & Data Science internships, and verified certifications."
     />
     <meta
       name="keywords"
-      content="Kishore Kumar, Portfolio, Full Stack Developer, Java, React, AI, Data Science"
+      content="Kishore Kumar, Portfolio, Full Stack Developer, Core Java, React, AI, Data Science, MERN Stack"
     />
     <meta name="author" content="Kishore Kumar" />
+    <link rel="canonical" href="https://kishorek-portfolio.vercel.app/" />
 
-    <!-- Display & Text Fonts (Ultra-condensed monumental display + crisp geometric body) -->
+    <!-- OpenGraph / WhatsApp / LinkedIn / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Kishore Kumar — Personal Portfolio" />
+    <meta property="og:url" content="https://kishorek-portfolio.vercel.app/" />
+    <meta property="og:title" content="Kishore Kumar — Personal Portfolio" />
+    <meta
+      property="og:description"
+      content="Explore Kishore Kumar's interactive portfolio featuring full-stack MERN projects, Core Java engineering, AI & Data Science internships, and verified certifications."
+    />
+    <meta property="og:image" content="https://kishorek-portfolio.vercel.app/assets/og-preview.jpg" />
+    <meta property="og:image:secure_url" content="https://kishorek-portfolio.vercel.app/assets/og-preview.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1376" />
+    <meta property="og:image:height" content="768" />
+    <meta property="og:image:alt" content="Kishore Kumar — Full Stack, Java, AI & Data Science Portfolio" />
+
+    <!-- Twitter / X Large Preview Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Kishore Kumar — Personal Portfolio" />
+    <meta
+      name="twitter:description"
+      content="Explore Kishore Kumar's interactive portfolio featuring full-stack MERN projects, Core Java engineering, AI & Data Science internships, and verified certifications."
+    />
+    <meta name="twitter:image" content="https://kishorek-portfolio.vercel.app/assets/og-preview.jpg" />
+    <meta name="twitter:image:alt" content="Kishore Kumar — Full Stack, Java, AI & Data Science Portfolio" />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Kishore Kumar",
+        "url": "https://kishorek-portfolio.vercel.app/",
+        "image": "https://kishorek-portfolio.vercel.app/assets/og-preview.jpg",
+        "jobTitle": "Full Stack Developer & Core Java Engineer",
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "J.N.N Institute of Engineering"
+        },
+        "sameAs": [
+          "https://github.com/Kishore22101",
+          "https://www.linkedin.com/in/kishore-kumar-0717542a1",
+          "https://www.instagram.com/itz.kizzzy",
+          "https://www.instagram.com/kizzislost"
+        ]
+      }
+    </script>
+
+    <!-- Display & Text Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -30,20 +80,10 @@
 
     <!-- Apple Touch Icon -->
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/assets/logo.png" />
-
-    <!-- Website Title -->
-    <title>Kishore Kumar — Portfolio</title>
   </head>
 
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
     <div id="root"></div>
-
-    <!--
-      💡 This HTML file is a template.
-      The build step will place the bundled scripts into the <body> tag.
-      To start development: npm start
-      To create a production build: npm run build
-    -->
   </body>
 </html>

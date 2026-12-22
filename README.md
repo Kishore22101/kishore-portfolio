@@ -1,263 +1,261 @@
 <div align="center">
 
-<h1>Kishore Kumar — Personal Portfolio</h1>
-
-<p>A refined, production-grade personal portfolio built with React, Framer Motion, and Tailwind CSS.</p>
-
-<br/>
-
-<a href="https://kishore-portfolio-ten-bay.vercel.app/">
-  <img src="https://img.shields.io/badge/Live%20Demo-Visit%20Site-7c3aed?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Demo"/>
+<!-- Animated Hero Banner (Void Black · Deep Navy · Ice Blue · Particle Wave) -->
+<a href="https://kishorek-portfolio.vercel.app/">
+  <img src="./.github/assets/hero-banner.svg" alt="Kishore Kumar — Personal Portfolio" width="100%" />
 </a>
-&nbsp;
-<a href="https://github.com/Kishore22101/kishore-portfolio/stargazers">
-  <img src="https://img.shields.io/github/stars/Kishore22101/kishore-portfolio?style=for-the-badge&color=7c3aed&logo=github&logoColor=white" alt="Stars"/>
-</a>
-&nbsp;
-<img src="https://img.shields.io/badge/License-MIT-a78bfa?style=for-the-badge" alt="License MIT"/>
 
 <br/><br/>
 
-<img src="https://img.shields.io/badge/React-18-61dafb?style=flat-square&logo=react&logoColor=white"/>
+<p>
+  <strong>An interactive personal portfolio engineered with pixel-sampled particle physics, bidirectional kinetic typography, and a dark navy &amp; ice-blue visual system.</strong>
+</p>
+
+<br/>
+
+<!-- Primary Action Badges (Matched to Website Palette: #071426 / #5fd1db / #040a16) -->
+<a href="https://kishorek-portfolio.vercel.app/">
+  <img src="https://img.shields.io/badge/LIVE%20DEMO-VISIT%20PORTFOLIO-5fd1db?style=for-the-badge&labelColor=071426&logo=vercel&logoColor=5fd1db" alt="Live Demo"/>
+</a>
 &nbsp;
-<img src="https://img.shields.io/badge/Tailwind%20CSS-3.x-38bdf8?style=flat-square&logo=tailwindcss&logoColor=white"/>
+<a href="https://github.com/Kishore22101/kishore-portfolio/stargazers">
+  <img src="https://img.shields.io/github/stars/Kishore22101/kishore-portfolio?style=for-the-badge&color=5fd1db&labelColor=071426&logo=github&logoColor=5fd1db" alt="GitHub Stars"/>
+</a>
 &nbsp;
-<img src="https://img.shields.io/badge/Framer%20Motion-12-ff4e00?style=flat-square&logo=framer&logoColor=white"/>
+<img src="https://img.shields.io/badge/LICENSE-MIT-98f0f6?style=for-the-badge&labelColor=071426" alt="MIT License"/>
+
+<br/><br/>
+
+<!-- Tech Stack Badges -->
+<img src="https://img.shields.io/badge/React-18.3-071426?style=flat-square&logo=react&logoColor=5fd1db&labelColor=040a16" alt="React 18"/>
 &nbsp;
-<img src="https://img.shields.io/badge/Deployed%20on-Vercel-000000?style=flat-square&logo=vercel&logoColor=white"/>
+<img src="https://img.shields.io/badge/Framer%20Motion-12-071426?style=flat-square&logo=framer&logoColor=98f0f6&labelColor=040a16" alt="Framer Motion 12"/>
+&nbsp;
+<img src="https://img.shields.io/badge/Tailwind%20CSS-3.4-071426?style=flat-square&logo=tailwindcss&logoColor=5fd1db&labelColor=040a16" alt="Tailwind CSS 3"/>
+&nbsp;
+<img src="https://img.shields.io/badge/Canvas%20API-Particles-071426?style=flat-square&logo=html5&logoColor=5fd1db&labelColor=040a16" alt="HTML5 Canvas"/>
+&nbsp;
+<img src="https://img.shields.io/badge/Deployed%20on-Vercel-071426?style=flat-square&logo=vercel&logoColor=e8f1fa&labelColor=040a16" alt="Deployed on Vercel"/>
 
 </div>
 
----
+<br/>
+
+<img src="./.github/assets/wave-divider.svg" alt="" width="100%" />
+
+## Preview
+
+<div align="center">
+  <a href="https://kishorek-portfolio.vercel.app/">
+    <img src="./public/assets/og-preview.jpg" alt="Kishore Kumar — Personal Portfolio Preview" width="92%" />
+  </a>
+  <br/>
+  <sub>Live deployment at <a href="https://kishorek-portfolio.vercel.app/"><strong>kishorek-portfolio.vercel.app</strong></a></sub>
+</div>
+
+<br/>
+
+<img src="./.github/assets/wave-divider.svg" alt="" width="100%" />
 
 ## Overview
 
-A personal portfolio website presenting my background, technical skills, internship experience, and project work. Built with a strong focus on smooth animations, responsive layout, and a consistent dark visual identity.
+A modern personal portfolio presenting my background, education, internships, featured projects, and certifications. Rebuilt around a sharp **void-black (`#02050b`), deep-navy (`#071426`), ice-blue (`#5fd1db`), and steel-gray (`#8fa5ba`)** visual language with responsive particle canvases and scroll-reactive typography.
 
-This site is designed to reflect the same standards I apply in software development — clarity, precision, and a professional finish.
-
-**Live at:** [https://kishorek-portfolio.vercel.app/](https://kishorek-portfolio.vercel.app/)
+Every motion detail is tuned for both **scroll-down and scroll-up** exploration, while respecting `prefers-reduced-motion` for accessibility.
 
 ---
 
-## Features
+## Key Features & Motion Architecture
 
-| Feature | Description |
+| Feature | Implementation |
 |---|---|
-| Dark Glassmorphic Theme | Deep violet and fuchsia design system with layered glass surfaces |
-| Framer Motion Animations | Entry, scroll, and hover animations throughout all sections |
-| Fully Responsive | Optimised for mobile, tablet, and desktop viewports |
-| Reduced Motion Support | Respects `prefers-reduced-motion` for accessibility |
-| Resume Download | Direct PDF download linked from the home section |
-| Email Contact Form | Serverless contact form powered by EmailJS |
-| SEO Meta Tags | Managed via `react-helmet-async` |
-| Role Ticker | Animated rotating role display on the hero section |
+| **Interactive Particle Portrait** | Fixed HTML5 `<canvas>` pixel-samples `/assets/kishore.png` into thousands of ice-blue particles with load-in swirl, subtle ambient dust, scroll dispersion/fade, and gentle cursor repulsion (without distracting glow flares) |
+| **3D Perspective Particle Wave** | Real-time undulating cyan terrain mesh above the Contact section echoing depth and motion |
+| **Bidirectional Kinetic Typography** | Custom `useBidirectionalInView` hook + word-grouped `KineticWordReveal`, `KineticHeading`, and `KineticTextLine` animations that replay smoothly on both **scroll down and scroll up** |
+| **Animated Masthead** | Monumental condensed `KISHORE KUMAR` wordmark with staggered letter entrance, slow ice-blue sheen shimmer (`mastheadShimmer`), subtle hover lift, and velocity-reactive scroll skew |
+| **Top Scroll Progress Hairline** | Fixed `2px` glowing cyan indicator synced via Framer Motion `useScroll` + `useSpring` |
+| **Multi-Depth Parallax Frames** | Collage imagery layered with `ScrollParallaxFrame` depth offsets in the Internships section |
+| **Portal Detail Modals** | Projects & Certificates open via React `createPortal` (`z-[120]`) with body scroll lock, pinned close buttons, and internal scrolling |
+| **Serverless Contact Form** | Zero-backend submission powered by FormSubmit AJAX |
+| **Social Preview & SEO** | Full OpenGraph, Twitter `summary_large_image`, canonical URL, Schema.org `Person` JSON-LD, and custom `1376x768` share card |
+| **Reduced Motion Ready** | Honors `prefers-reduced-motion` across CSS animations, smooth scrolling, and Framer Motion |
+
+<br/>
+
+<img src="./.github/assets/wave-divider.svg" alt="" width="100%" />
+
+## Site Architecture
+
+```text
+/  (Home)         →  Particle Portrait canvas, animated KISHORE KUMAR masthead, intro & CTAs
+├── About         →  About Me, Education (Final Year), Core Stack, Focus Areas & Workflows
+├── Certificates  →  10 verified certifications with scroll-rotating KK. stamp & portal modal
+├── Internships   →  5 industry internships with interactive selector & parallax visual collage
+├── Projects      →  4 featured showcases (incl. EatzUp live demo) with portal detail lightbox
+└── Contact       →  Particle Wave horizon, GitHub, LinkedIn, Email, Instagram & FormSubmit form
+```
 
 ---
 
-## Site Sections
+## Featured Work Highlights
 
-```
-/  (Home)         →  Hero, profile card, action buttons, highlights
-├── About         →  Bio, profile cards, technical skills with levels
-├── Internship    →  Professional experience and internship details
-├── Projects      →  Featured project case studies with live demo links
-├── Certificates  →  Academic and professional certifications
-└── Contact       →  EmailJS-powered contact form
-```
+| Project | Domain | Links |
+|---|---|---|
+| **EatzUp — Food Delivery** | Full Stack · MERN · JWT · PDF Invoices | [Live Demo](https://eatzup.vercel.app/) · [Source](https://github.com/Kishore22101/Food-Delivery-App) |
+| **Core Java Engineering** | Backend · OOP · Data Structures (Codec Tech) | [GitHub](https://github.com/Kishore22101) |
+| **Data Science & ML Lab** | Python · Pandas · Matplotlib · Scikit-learn | [GitHub](https://github.com/Kishore22101) |
+| **Web Apps & Interfaces** | HTML5 · JavaScript · React · Responsive UI | [GitHub](https://github.com/Kishore22101) |
+
+<br/>
+
+<img src="./.github/assets/wave-divider.svg" alt="" width="100%" />
+
+## Design System & Tokens
+
+All palette variables and display utilities live in `src/index.css` and `tailwind.config.js`.
+
+| Token / Class | Value / Purpose |
+|---|---|
+| `--bg-void` | `#02050b` — Primary seamless dark backdrop |
+| `--bg-abyss` | `#040a16` — Secondary recessed canvas tone |
+| `--bg-surface` | `#071426` — Deep navy elevated surfaces & panels |
+| `--accent-ice` | `#5fd1db` — Primary cyan accent & interactive highlights |
+| `--accent-ice-bright` | `#98f0f6` — Specular crest highlights & shimmer peak |
+| `--text-primary` | `#f1f6f9` — High-contrast primary copy |
+| `--text-muted` | `#8fa5ba` — Steel gray supporting labels & metadata |
+| `.masthead-letter` | Animated ice-blue gradient sheen across the hero display letters |
+| `.section-display-heading` | Monumental condensed `Barlow Condensed` section headings |
+| `.surface-glow-panel` | Navy gradient surface bordered with subtle cyan hairlines |
+| `.hairline-top` / `.hairline-bottom` | Translucent cyan & steel structural dividers |
+
+**Typography:** `Barlow Condensed` (Display) · `DM Sans` (Body) · `IBM Plex Mono` (Monospace labels)
 
 ---
 
 ## Tech Stack
 
-### Core
-
-| Technology | Version | Purpose |
-|---|---|---|
-| React | 18 | UI framework and component architecture |
-| Framer Motion | 12 | Animations, transitions, gesture handling |
-| Tailwind CSS | 3.x | Utility-first styling system |
-| Lucide React | Latest | Consistent and lightweight icon set |
-
-### Supporting Libraries
-
-| Library | Purpose |
+| Layer | Technologies |
 |---|---|
-| EmailJS | Serverless contact form submission |
-| react-helmet-async | SEO meta tag management per page |
-| react-icons | Extended icon library |
-
-### Tooling & Deployment
-
-| Tool | Purpose |
-|---|---|
-| Create React App | Build system and dev server |
-| Vercel | Hosting and CI/CD pipeline |
-| GitHub | Version control and source |
+| **Frontend** | React `18.3.1`, JavaScript (ES Modules), HTML5 Canvas |
+| **Motion & UI** | Framer Motion `12.23`, Tailwind CSS `3.4`, Lucide React, React Icons |
+| **Contact & SEO** | FormSubmit AJAX API, OpenGraph, Twitter Cards, Schema.org JSON-LD |
+| **Build & Deploy** | Create React App (`react-scripts 5.0.1`), Vercel, GitHub |
 
 ---
 
 ## Project Structure
 
-```
+```text
 kishore-portfolio/
-├── public/
+├── .github/
 │   └── assets/
-│       ├── kishore.png             Profile photograph
-│       └── Kishore_Resume.pdf      Downloadable resume
+│       ├── hero-banner.svg         Animated dark-navy & cyan masthead banner
+│       ├── wave-divider.svg        Animated wave pulse divider
+│       └── footer-wave.svg         Animated particle horizon footer
+├── public/
+│   ├── assets/
+│   │   ├── kishore.png             Source image for interactive particle portrait
+│   │   ├── logo.png                Favicon & touch icon
+│   │   ├── og-preview.jpg          Custom 1376x768 social share banner
+│   │   └── Kishore_Resume.pdf      Downloadable resume PDF
+│   └── index.html                  Fonts, OpenGraph, Twitter Card & JSON-LD metadata
 ├── src/
+│   ├── assets/images/              Bundled dark-mode showcase & project visuals
 │   ├── components/
-│   │   ├── Navbar.jsx              Responsive sticky navigation
-│   │   ├── Footer.jsx              Footer with social links
-│   │   ├── RoyalBackground.jsx     Animated radial background layer
-│   │   └── ScrollToTop.jsx         Scroll position restoration
+│   │   ├── ParticlePortrait.jsx    Pixel-sampled interactive headshot particle canvas
+│   │   ├── ParticleWave.jsx        3D perspective cyan particle wave terrain
+│   │   ├── ScrollText.jsx          Bidirectional letter/word scroll choreography
+│   │   ├── Navbar.jsx              3-zone top bar & mobile drawer
+│   │   ├── Footer.jsx              Minimal footer with social & resume links
+│   │   └── ScrollToTop.jsx         Floating back-to-top control
+│   ├── data/
+│   │   └── portfolioData.js        Central profile, education, projects & certs data
 │   ├── pages/
-│   │   ├── Home.jsx                Landing / hero section
-│   │   ├── About.jsx               Profile overview and technical skills
-│   │   ├── Internship.jsx          Work and internship experience
-│   │   ├── Projects.jsx            Featured project showcase
-│   │   ├── Certificates.jsx        Certifications display
-│   │   └── Contact.jsx             Contact form with EmailJS
-│   ├── App.js                      Root component and section layout
-│   ├── index.css                   Global design system and CSS tokens
+│   │   ├── Home.jsx                Animated hero masthead & lead statement
+│   │   ├── About.jsx               About Me, Education, Skills & Focus Areas
+│   │   ├── Certificates.jsx        10 certifications with portal detail modal
+│   │   ├── Internship.jsx          5 internships with parallax collage & selector
+│   │   ├── Projects.jsx            Project strip & portal lightbox modal
+│   │   └── Contact.jsx             Particle wave horizon, links & FormSubmit form
+│   ├── App.js                      Scroll progress hairline & section orchestration
+│   ├── index.css                   Design tokens, shimmer & typography utilities
 │   └── index.js                    Application entry point
 ├── tailwind.config.js
 ├── package.json
 └── README.md
 ```
 
----
+<br/>
+
+<img src="./.github/assets/wave-divider.svg" alt="" width="100%" />
 
 ## Getting Started
-
-### Prerequisites
-
-- Node.js >= 16
-- npm >= 8
-
-### Installation
 
 ```bash
 # Clone the repository
 git clone https://github.com/Kishore22101/kishore-portfolio.git
 
-# Navigate into the project
+# Enter project directory
 cd kishore-portfolio
 
 # Install dependencies
 npm install
 
-# Start the development server
+# Run local development server
 npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open **[http://localhost:3000](http://localhost:3000)** in your browser.
 
-### Production Build
+### Production Build & Deployment
 
 ```bash
 npm run build
 ```
 
-The optimised output is placed in the `build/` directory, ready for deployment.
+Production assets are emitted to `build/`. Pushing to `main` triggers automatic deployment on **Vercel**.
 
 ---
 
-## Design System
+## Connect With Me
 
-All design tokens are defined in `src/index.css` and composed with Tailwind utilities.
+**Kishore Kumar** — Final Year, B.Tech Artificial Intelligence & Data Science
+J.N.N Institute of Engineering · Tamil Nadu, India
 
-| Class | Description |
-|---|---|
-| `.glass-panel` | Primary glassmorphic card surface with backdrop blur |
-| `.glass-panel-soft` | Lighter secondary card variant |
-| `.info-card` | Structured data display card |
-| `.btn-neon` | Primary CTA — violet gradient with glow shadow |
-| `.btn-ghost` | Secondary outlined button |
-| `.social-pill` | Social link pill with dark glass background |
-| `.chip` | Skill tag / badge with optional level indicator |
-| `.section-kicker` | Small label pill displayed above section headings |
-| `.royal-divider` | Animated shimmer gradient divider line |
-| `.royal-glow-dot` | Pulsing violet accent dot |
-| `.meta-label` | Uppercase category label in muted violet |
-| `.meta-value` | Bold white data value text |
-
----
-
-## Contact Form Setup
-
-The contact form uses [EmailJS](https://www.emailjs.com/) for serverless email delivery. To configure:
-
-1. Create an account at [emailjs.com](https://www.emailjs.com/)
-2. Create a **Service**, **Template**, and retrieve your **Public Key**
-3. Update `src/pages/Contact.jsx` with your credentials:
-
-```js
-emailjs.sendForm(
-  "YOUR_SERVICE_ID",
-  "YOUR_TEMPLATE_ID",
-  formRef.current,
-  "YOUR_PUBLIC_KEY"
-);
-```
-
----
-
-## Deployment
-
-The project is deployed on Vercel with automatic deployments on every push to `main`.
-
-```bash
-# Push to trigger an automatic Vercel deployment
-git push origin main
-```
-
-To deploy manually via the Vercel CLI:
-
-```bash
-npm install -g vercel
-npm run build
-vercel --prod
-```
-
----
-
-## Author
-
-**Kishore Kumar**
-B.Tech — Artificial Intelligence and Data Science
-J.N.N Institute of Engineering, Tamil Nadu, India
-
-<a href="https://www.linkedin.com/in/kishore-kumar-0717542a1">
-  <img src="https://img.shields.io/badge/LinkedIn-Kishore%20Kumar-0077b5?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"/>
-</a>
-&nbsp;
-<a href="https://github.com/Kishore22101">
-  <img src="https://img.shields.io/badge/GitHub-Kishore22101-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub"/>
-</a>
-&nbsp;
-<a href="https://kishorek-portfolio.vercel.app/">
-  <img src="https://img.shields.io/badge/Portfolio-Live%20Site-7c3aed?style=flat-square&logo=vercel&logoColor=white" alt="Portfolio"/>
-</a>
+<p>
+  <a href="https://kishorek-portfolio.vercel.app/">
+    <img src="https://img.shields.io/badge/Portfolio-Live%20Site-5fd1db?style=flat-square&labelColor=071426&logo=vercel&logoColor=5fd1db" alt="Portfolio"/>
+  </a>
+  &nbsp;
+  <a href="https://www.linkedin.com/in/kishore-kumar-0717542a1">
+    <img src="https://img.shields.io/badge/LinkedIn-Kishore%20Kumar-5fd1db?style=flat-square&labelColor=071426&logo=linkedin&logoColor=5fd1db" alt="LinkedIn"/>
+  </a>
+  &nbsp;
+  <a href="https://github.com/Kishore22101">
+    <img src="https://img.shields.io/badge/GitHub-Kishore22101-98f0f6?style=flat-square&labelColor=071426&logo=github&logoColor=98f0f6" alt="GitHub"/>
+  </a>
+  &nbsp;
+  <a href="https://www.instagram.com/itz.kizzzy?jplx=emZxdXZ1aXFqeXBk&utm_source=qr">
+    <img src="https://img.shields.io/badge/Instagram-@itz.kizzzy-5fd1db?style=flat-square&labelColor=071426&logo=instagram&logoColor=5fd1db" alt="Instagram Personal"/>
+  </a>
+  &nbsp;
+  <a href="https://www.instagram.com/kizzislost?dmpr=MTh4OGpuN3hvZm5pag==">
+    <img src="https://img.shields.io/badge/Drawings-@kizzislost-98f0f6?style=flat-square&labelColor=071426&logo=instagram&logoColor=98f0f6" alt="Instagram Drawings"/>
+  </a>
+  &nbsp;
+  <a href="mailto:kishore22oct@gmail.com">
+    <img src="https://img.shields.io/badge/Email-kishore22oct@gmail.com-8fa5ba?style=flat-square&labelColor=071426&logo=gmail&logoColor=5fd1db" alt="Email"/>
+  </a>
+</p>
 
 ---
 
 ## License
 
-This project is licensed under the **MIT License**.
-
-You are free to use this project as a reference or starting point for your own portfolio. Attribution is appreciated but not required.
-
----
-
-<div align="center">
-
-<sub>Built with focus, discipline, and Framer Motion.</sub>
+Licensed under the **MIT License**. Feel free to explore or adapt the architecture for your own work.
 
 <br/>
 
-<a href="https://github.com/Kishore22101/kishore-portfolio">
-  <img src="https://img.shields.io/badge/View%20on%20GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="View on GitHub"/>
-</a>
-
+<div align="center">
+  <img src="./.github/assets/footer-wave.svg" alt="Animated particle wave footer" width="100%" />
 </div>

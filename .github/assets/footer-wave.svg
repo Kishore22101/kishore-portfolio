@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 170" width="100%" height="170" role="img" aria-label="Animated cyan particle horizon footer">
+  <defs>
+    <linearGradient id="footerBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#02050b"/>
+      <stop offset="55%" stop-color="#061628"/>
+      <stop offset="100%" stop-color="#02050b"/>
+    </linearGradient>
+    <radialGradient id="horizonGlow" cx="50%" cy="62%" r="48%">
+      <stop offset="0%" stop-color="#5fd1db" stop-opacity="0.22"/>
+      <stop offset="65%" stop-color="#1e6b7b" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#02050b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="waveStroke1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5fd1db" stop-opacity="0"/>
+      <stop offset="20%" stop-color="#5fd1db" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#98f0f6" stop-opacity="0.78"/>
+      <stop offset="80%" stop-color="#5fd1db" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#5fd1db" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="waveStroke2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5fd1db" stop-opacity="0"/>
+      <stop offset="25%" stop-color="#2ea8b5" stop-opacity="0.28"/>
+      <stop offset="50%" stop-color="#5fd1db" stop-opacity="0.52"/>
+      <stop offset="75%" stop-color="#2ea8b5" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#5fd1db" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="footerClip">
+      <rect width="1200" height="170" rx="12" ry="12"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#footerClip)">
+    <rect width="1200" height="170" fill="url(#footerBg)"/>
+    <rect width="1200" height="170" fill="url(#horizonGlow)"/>
+
+    <!-- Flowing sine mesh echoing ParticleWave.jsx -->
+    <path fill="none" stroke="url(#waveStroke2)" stroke-width="1.2">
+      <animate
+        attributeName="d"
+        dur="7s"
+        repeatCount="indefinite"
+        values="
+          M0,78 Q200,52 400,78 T800,78 T1200,78;
+          M0,78 Q200,104 400,78 T800,78 T1200,78;
+          M0,78 Q200,52 400,78 T800,78 T1200,78"
+      />
+    </path>
+    <path fill="none" stroke="url(#waveStroke1)" stroke-width="1.5">
+      <animate
+        attributeName="d"
+        dur="5.8s"
+        repeatCount="indefinite"
+        values="
+          M0,96 Q150,126 300,96 T600,96 T900,96 T1200,96;
+          M0,96 Q150,66 300,96 T600,96 T900,96 T1200,96;
+          M0,96 Q150,126 300,96 T600,96 T900,96 T1200,96"
+      />
+    </path>
+    <path fill="none" stroke="url(#waveStroke2)" stroke-width="1">
+      <animate
+        attributeName="d"
+        dur="6.4s"
+        repeatCount="indefinite"
+        values="
+          M0,114 Q250,86 500,114 T1000,114 T1200,104;
+          M0,114 Q250,136 500,114 T1000,114 T1200,122;
+          M0,114 Q250,86 500,114 T1000,114 T1200,104"
+      />
+    </path>
+
+    <!-- Drifting cyan dot field across horizon -->
+    <g fill="#98f0f6">
+      <circle cx="120" cy="88" r="1.4" opacity="0.45"><animate attributeName="cy" values="88;74;88" dur="4.4s" repeatCount="indefinite"/></circle>
+      <circle cx="215" cy="102" r="1.7" opacity="0.55"><animate attributeName="cy" values="102;86;102" dur="3.8s" repeatCount="indefinite"/></circle>
+      <circle cx="310" cy="82" r="1.4" opacity="0.4"><animate attributeName="cy" values="82;96;82" dur="4.8s" repeatCount="indefinite"/></circle>
+      <circle cx="405" cy="106" r="1.8" opacity="0.62"><animate attributeName="cy" values="106;90;106" dur="4.1s" repeatCount="indefinite"/></circle>
+      <circle cx="500" cy="92" r="2.0" opacity="0.72"><animate attributeName="cy" values="92;76;92" dur="3.6s" repeatCount="indefinite"/></circle>
+      <circle cx="600" cy="98" r="2.2" opacity="0.82"><animate attributeName="cy" values="98;82;98" dur="4.2s" repeatCount="indefinite"/></circle>
+      <circle cx="700" cy="88" r="2.0" opacity="0.72"><animate attributeName="cy" values="88;104;88" dur="3.9s" repeatCount="indefinite"/></circle>
+      <circle cx="795" cy="108" r="1.8" opacity="0.62"><animate attributeName="cy" values="108;92;108" dur="4.5s" repeatCount="indefinite"/></circle>
+      <circle cx="890" cy="84" r="1.6" opacity="0.5"><animate attributeName="cy" values="84;98;84" dur="3.7s" repeatCount="indefinite"/></circle>
+      <circle cx="985" cy="100" r="1.7" opacity="0.55"><animate attributeName="cy" values="100;84;100" dur="4.3s" repeatCount="indefinite"/></circle>
+      <circle cx="1080" cy="90" r="1.4" opacity="0.45"><animate attributeName="cy" values="90;76;90" dur="4.6s" repeatCount="indefinite"/></circle>
+    </g>
+
+    <!-- Closing typography -->
+    <text
+      x="600"
+      y="46"
+      text-anchor="middle"
+      font-family="'IBM Plex Mono', 'SFMono-Regular', ui-monospace, monospace"
+      font-size="12"
+      letter-spacing="4"
+      fill="#8fa5ba"
+    >
+      CRAFTED WITH PRECISION  <tspan fill="#5fd1db">·</tspan>  FRAMER MOTION  <tspan fill="#5fd1db">·</tspan>  PARTICLE CANVAS
+    </text>
+
+    <text
+      x="600"
+      y="146"
+      text-anchor="middle"
+      font-family="'IBM Plex Mono', 'SFMono-Regular', ui-monospace, monospace"
+      font-size="11"
+      letter-spacing="3.2"
+      fill="#5d7389"
+    >
+      KISHORE KUMAR  ·  TAMIL NADU, INDIA
+    </text>
+
+    <rect x="0.75" y="0.75" width="1198.5" height="168.5" rx="11.5" ry="11.5" fill="none" stroke="#8eeaf0" stroke-opacity="0.14" stroke-width="1.5"/>
+  </g>
+</svg>
