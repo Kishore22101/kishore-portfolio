@@ -21,6 +21,8 @@ export const PROFILE = {
   portraitPath: "/assets/kishore.png",
   github: "https://github.com/Kishore22101",
   linkedin: "https://www.linkedin.com/in/kishore-kumar-0717542a1",
+  instagramPersonal: "https://www.instagram.com/itz.kizzzy?jplx=emZxdXZ1aXFqeXBk&utm_source=qr",
+  instagramDrawing: "https://www.instagram.com/kizzislost?dmpr=MTh4OGpuN3hvZm5pag==",
   roles: [
     "Full Stack Developer",
     "Core Java Engineer",

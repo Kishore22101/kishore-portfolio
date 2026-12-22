@@ -1,5 +1,5 @@
 import React, { useRef } from "react";
-import { motion, useScroll, useTransform, useSpring, useReducedMotion } from "framer-motion";
+import { motion, useScroll, useTransform, useSpring, useVelocity, useReducedMotion } from "framer-motion";
 import { ArrowDownRight, Download } from "lucide-react";
 import { PROFILE } from "../data/portfolioData";
 import { KineticTextLine } from "../components/ScrollText";
@@ -8,8 +8,8 @@ export default function Home() {
   const reduceMotion = useReducedMotion();
   const heroRef = useRef(null);
 
-  // Continuous scroll-scrubbed masthead motion mirroring LOVELY&FRIENDLY in video
-  const { scrollYProgress } = useScroll({
+  // Continuous scroll-scrubbed masthead motion (reacts smoothly both down & up)
+  const { scrollYProgress, scrollY } = useScroll({
     target: heroRef,
     offset: ["start start", "end start"],
   });
@@ -19,6 +19,14 @@ export default function Home() {
     damping: 28,
     mass: 0.35,
   });
+
+  const scrollVelocity = useVelocity(scrollY);
+  const smoothVel = useSpring(scrollVelocity, {
+    stiffness: 240,
+    damping: 34,
+    mass: 0.4,
+  });
+  const titleSkewX = useTransform(smoothVel, [-2400, 0, 2400], [6, 0, -6]);
 
   const titleY = useTransform(smooth, [0, 1], [0, -85]);
   const titleScale = useTransform(smooth, [0, 0.75], [1, 1.04]);
@@ -33,23 +41,56 @@ export default function Home() {
       ref={heroRef}
       className="relative min-h-[115vh] flex flex-col justify-between pt-20 sm:pt-24 pb-16 px-5 sm:px-8 lg:px-12"
     >
-      {/* Monumental Edge-to-Edge Masthead with continuous scroll-scrubbed scale & tracking */}
+      {/* Monumental Edge-to-Edge Masthead with letter-by-letter entrance, hover lift, ice sheen & bidirectional scroll velocity */}
       <motion.div
-        initial={reduceMotion ? { opacity: 1 } : { opacity: 0, y: -18 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
         style={
           reduceMotion
             ? {}
-            : { y: titleY, scale: titleScale, opacity: titleOpacity }
+            : { y: titleY, scale: titleScale, opacity: titleOpacity, skewX: titleSkewX }
         }
         className="w-full text-center pt-2 pb-4 will-change-transform origin-center"
       >
         <motion.h1
+          aria-label={`${PROFILE.mastheadLeft} ${PROFILE.mastheadRight}`}
           style={reduceMotion ? {} : { letterSpacing: titleLetterSpacing }}
-          className="masthead-title text-[clamp(3.2rem,14.2vw,13.8rem)] whitespace-nowrap leading-[0.86]"
+          className="masthead-title text-[clamp(3.2rem,14.2vw,13.8rem)] whitespace-nowrap leading-[0.86] inline-flex items-center justify-center gap-x-[0.22em]"
         >
-          {PROFILE.mastheadLeft} {PROFILE.mastheadRight}
+          {[PROFILE.mastheadLeft, PROFILE.mastheadRight].map((word, wIdx) => (
+            <span key={word} aria-hidden="true" className="inline-flex">
+              {Array.from(word).map((char, cIdx) => {
+                const idx = wIdx === 0 ? cIdx : PROFILE.mastheadLeft.length + cIdx;
+                return (
+                  <motion.span
+                    key={`${word}-${cIdx}`}
+                    initial={
+                      reduceMotion
+                        ? { opacity: 1, y: 0 }
+                        : { opacity: 0, y: "0.45em", scaleY: 1.24, rotateZ: -4 }
+                    }
+                    animate={{ opacity: 1, y: "0em", scaleY: 1, rotateZ: 0 }}
+                    transition={{
+                      duration: 0.65,
+                      delay: 0.08 + idx * 0.045,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
+                    whileHover={
+                      reduceMotion
+                        ? {}
+                        : {
+                            y: "-0.07em",
+                            scale: 1.08,
+                            transition: { duration: 0.18, ease: [0.16, 1, 0.3, 1] },
+                          }
+                    }
+                    className="masthead-letter origin-bottom cursor-default"
+                    style={{ animationDelay: `${idx * 0.12}s` }}
+                  >
+                    {char}
+                  </motion.span>
+                );
+              })}
+            </span>
+          ))}
         </motion.h1>
       </motion.div>
 

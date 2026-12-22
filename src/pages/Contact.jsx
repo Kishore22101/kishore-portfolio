@@ -3,7 +3,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Send, Download } from "lucide-react";
 import ParticleWave from "../components/ParticleWave";
 import { PROFILE } from "../data/portfolioData";
-import { KineticHeading, KineticWordReveal, KineticTextLine } from "../components/ScrollText";
+import { KineticWordReveal, KineticTextLine } from "../components/ScrollText";
 
 export default function Contact() {
   const reduceMotion = useReducedMotion();
@@ -78,15 +78,11 @@ export default function Contact() {
       <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 mb-8">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-end">
           <div className="md:col-span-6">
-            <KineticHeading
-              as="h2"
-              drift={-34}
-              className="font-display-tight text-[clamp(2.8rem,6.5vw,5.4rem)] ice-glow-text mb-4"
-            >
-              Explore My
+            <h2 className="font-display-tight text-[clamp(2.8rem,6.5vw,5.4rem)] ice-glow-text mb-4">
+              <KineticWordReveal text="Explore My" as="span" staggerSpan={0.03} />
               <br />
-              Resume &amp; Work
-            </KineticHeading>
+              <KineticWordReveal text="Resume & Work" as="span" staggerSpan={0.028} />
+            </h2>
             <KineticTextLine delay={0.08}>
               <p className="text-base text-steel-300 max-w-md leading-relaxed">
                 Full stack engineering, core Java projects, internships, and verified certifications in one concise document.
@@ -180,7 +176,7 @@ export default function Contact() {
               <KineticWordReveal text="Email Me" staggerSpan={0.06} />
             </motion.button>
 
-            <KineticTextLine delay={0.12} className="mt-10 space-y-2 text-sm text-steel-300">
+            <KineticTextLine delay={0.12} className="mt-10 space-y-3 text-sm text-steel-300">
               <p>
                 <a
                   href={`mailto:${PROFILE.email}`}
@@ -189,6 +185,26 @@ export default function Contact() {
                   {PROFILE.email}
                 </a>
               </p>
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1">
+                <a
+                  href={PROFILE.instagramPersonal}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-1.5 text-steel-300 hover:text-ice-300 transition-colors"
+                >
+                  <span>Instagram · @itz.kizzzy</span>
+                  <ArrowRight size={13} className="text-steel-500 group-hover:text-ice-300 group-hover:translate-x-0.5 transition-transform" />
+                </a>
+                <a
+                  href={PROFILE.instagramDrawing}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-1.5 text-steel-300 hover:text-ice-300 transition-colors"
+                >
+                  <span>Drawings · @kizzislost</span>
+                  <ArrowRight size={13} className="text-steel-500 group-hover:text-ice-300 group-hover:translate-x-0.5 transition-transform" />
+                </a>
+              </div>
               <p className="text-steel-500">{PROFILE.location}</p>
             </KineticTextLine>
           </div>
@@ -196,9 +212,12 @@ export default function Contact() {
           {/* Right: Direct working message form (FormSubmit) */}
           <div className="lg:col-span-5 lg:col-start-8 w-full">
             <div className={`surface-glow-panel rounded-2xl p-6 sm:p-8 transition-opacity duration-300 ${formOpen ? "border-ice-300/50" : ""}`}>
-              <p className="font-display font-bold text-2xl uppercase tracking-wide text-steel-100 mb-2">
-                Send a Message
-              </p>
+              <KineticWordReveal
+                text="Send a Message"
+                as="p"
+                staggerSpan={0.026}
+                className="font-display font-bold text-2xl uppercase tracking-wide text-steel-100 mb-2"
+              />
               <p className="text-sm text-steel-400 mb-6">
                 Share your requirements, opportunity, or project idea and I will reply directly via email.
               </p>

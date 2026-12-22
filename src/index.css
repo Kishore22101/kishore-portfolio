@@ -80,10 +80,51 @@
   font-family: "Barlow Condensed", system-ui, sans-serif;
   font-weight: 800;
   letter-spacing: -0.03em;
-  line-height: 0.82;
+  line-height: 0.86;
   color: #5bc7d1;
   text-shadow: 0 0 60px rgba(95, 209, 219, 0.22);
   user-select: none;
+}
+
+.masthead-letter {
+  display: inline-block;
+  background: linear-gradient(
+    110deg,
+    #4fbcc6 0%,
+    #5fd1db 32%,
+    #dffbff 48%,
+    #7ae6ef 62%,
+    #4fbcc6 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 28px rgba(95, 209, 219, 0.26));
+  animation: mastheadShimmer 6.5s ease-in-out infinite;
+  transition: filter 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity, background-position;
+}
+
+.masthead-letter:hover {
+  filter: drop-shadow(0 0 28px rgba(95, 209, 219, 0.26));
+}
+
+@keyframes mastheadShimmer {
+  0%, 100% {
+    background-position: 100% 50%;
+  }
+  50% {
+    background-position: 0% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .masthead-letter {
+    animation: none;
+    background: none;
+    color: #5bc7d1;
+  }
 }
 
 .section-display-heading {

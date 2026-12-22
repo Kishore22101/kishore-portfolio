@@ -79,7 +79,7 @@ export default function About() {
                     key={edu.degree}
                     initial={reduceMotion ? { opacity: 1 } : { opacity: 0.2, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.01 }}
+                    viewport={{ once: false, amount: 0.01 }}
                     transition={{ duration: 0.45, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
                     className="surface-glow-panel rounded-xl p-6"
                   >
@@ -166,15 +166,16 @@ export default function About() {
           </div>
 
           <div className="lg:col-span-7 lg:col-start-6 flex flex-col">
-            <KineticHeading
-              as="h2"
-              drift={44}
-              className="section-display-heading text-[clamp(2.8rem,6.8vw,5.4rem)] leading-[0.88] mb-8"
-            >
-              Builds With
+            <h2 className="section-display-heading text-[clamp(2.8rem,6.8vw,5.4rem)] leading-[0.88] mb-8">
+              <KineticWordReveal text="Builds With" as="span" staggerSpan={0.03} />
               <br />
-              <span className="ice-glow-text">Modern Pipelines</span>
-            </KineticHeading>
+              <KineticWordReveal
+                text="Modern Pipelines"
+                as="span"
+                staggerSpan={0.028}
+                className="ice-glow-text"
+              />
+            </h2>
 
             <ul className="space-y-2 text-base sm:text-lg text-steel-200">
               {ENGINEERING_WORKFLOWS.map((flow, idx) => (

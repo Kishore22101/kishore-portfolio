@@ -307,7 +307,6 @@ export default function ParticlePortrait({ src = "/assets/kishore.png" }) {
         p.vx += (targetX - p.x) * ease;
         p.vy += (targetY - p.y) * ease;
 
-        let lit = false;
         if (mouse.active && !prefersReducedMotion) {
           const dx = p.x - mouse.x;
           const dy = p.y - mouse.y;
@@ -319,7 +318,6 @@ export default function ParticlePortrait({ src = "/assets/kishore.png" }) {
             const ny = dy / dist;
             p.vx += nx * force * 6.5 + mouse.vx * force * 0.14;
             p.vy += ny * force * 6.5 + mouse.vy * force * 0.14;
-            lit = force > 0.28;
           }
         }
 
@@ -330,9 +328,8 @@ export default function ParticlePortrait({ src = "/assets/kishore.png" }) {
 
         if (p.y < -12 || p.y > height + 12 || p.x < -12 || p.x > width + 12) continue;
 
-        ctx.fillStyle = lit ? p.highlightColor : p.color;
-        const sz = lit ? p.size + 0.85 : p.size;
-        ctx.fillRect(p.x, p.y, sz, sz);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(p.x, p.y, p.size, p.size);
       }
 
       ctx.restore();

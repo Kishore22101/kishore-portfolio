@@ -67,9 +67,10 @@ export default function Navbar() {
           {/* Zone 1: Single-line wordmark */}
           <a
             href="#home"
-            className="font-display font-extrabold text-xl tracking-wide uppercase text-steel-100 hover:text-ice-300 transition-colors whitespace-nowrap shrink-0"
+            className="group relative font-display font-extrabold text-xl tracking-wide uppercase text-steel-100 hover:text-ice-300 hover:tracking-wider transition-all duration-300 whitespace-nowrap shrink-0"
           >
             Kishore Kumar
+            <span className="absolute left-0 right-0 -bottom-0.5 h-px bg-ice-300 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
           </a>
 
           {/* Zone 2: 5 concise single-line nav links */}
@@ -183,13 +184,21 @@ export default function Navbar() {
                   <Download size={16} />
                   Download Resume
                 </a>
-                <div className="flex items-center gap-5 text-sm text-steel-300">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-steel-300">
                   <a href={PROFILE.github} target="_blank" rel="noopener noreferrer" className="hover:text-ice-300">
                     GitHub
                   </a>
                   <span aria-hidden="true" className="text-steel-500">·</span>
                   <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-ice-300">
                     LinkedIn
+                  </a>
+                  <span aria-hidden="true" className="text-steel-500">·</span>
+                  <a href={PROFILE.instagramPersonal} target="_blank" rel="noopener noreferrer" className="hover:text-ice-300">
+                    Instagram
+                  </a>
+                  <span aria-hidden="true" className="text-steel-500">·</span>
+                  <a href={PROFILE.instagramDrawing} target="_blank" rel="noopener noreferrer" className="hover:text-ice-300">
+                    Drawings
                   </a>
                 </div>
               </div>
