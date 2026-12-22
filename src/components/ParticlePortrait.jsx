@@ -96,6 +96,9 @@ export default function ParticlePortrait({ src = "/assets/kishore.png" }) {
     let isDisposed = false;
     let width = window.innerWidth;
     let height = window.innerHeight;
+    let lastBuildWidth = width;
+    let stableHeight = height;
+    let hasBuiltOnce = false;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     const mouse = { x: -9999, y: -9999, active: false, vx: 0, vy: 0 };
@@ -106,6 +109,7 @@ export default function ParticlePortrait({ src = "/assets/kishore.png" }) {
     let particles = [];
     let ambientDust = [];
     let startTime = performance.now();
+    let lastFrameTime = startTime;
 
     // Reusable bucket index arrays to eliminate per-frame allocations
     const buckets = PALETTE_BUCKETS.map(() => []);
@@ -133,19 +137,20 @@ export default function ParticlePortrait({ src = "/assets/kishore.png" }) {
       }));
     };
 
-    const buildParticlesFromImage = (img) => {
+    const buildParticlesFromImage = (img, assembleInstant = false) => {
       const off = document.createElement("canvas");
       const offCtx = off.getContext("2d", { willReadFrequently: true });
       if (!offCtx) return;
 
       const isMobile = width < 768;
-      // Portrait sizing tuned so face/eyes/smile sit cleanly below the KISHORE KUMAR masthead
+      const layoutHeight = isMobile ? stableHeight : height;
+      // Portrait sizing tuned so hair, face, eyes, collar, and tie fit cleanly below the masthead
       const targetSize = isMobile
-        ? Math.min(width * 0.94, height * 0.56, 420)
-        : Math.min(height * 0.78, width * 0.48, 700);
+        ? Math.min(width * 0.9, 360)
+        : Math.min(layoutHeight * 0.78, width * 0.48, 700);
 
       // High resolution sampling buffer for crisp facial feature fidelity
-      const sampleRes = isMobile ? 220 : 320;
+      const sampleRes = isMobile ? 200 : 320;
       off.width = sampleRes;
       off.height = sampleRes;
       offCtx.drawImage(img, 0, 0, sampleRes, sampleRes);
@@ -195,12 +200,12 @@ export default function ParticlePortrait({ src = "/assets/kishore.png" }) {
       const centerX = width * 0.5;
       // Place portrait cleanly below navbar/masthead so hair, eyes, and smile are 100% unobstructed
       const mastheadOffset = isMobile
-        ? Math.max(height * 0.175, 132)
-        : Math.max(height * 0.22, 188);
+        ? 130
+        : Math.max(layoutHeight * 0.22, 188);
       const scale = targetSize / sampleRes;
 
       // Ordered staggered hexagonal halftone dot spacing in viewport pixels
-      const dotSpacing = isMobile ? 3.45 : targetSize > 580 ? 4.1 : 3.8;
+      const dotSpacing = isMobile ? 3.8 : targetSize > 580 ? 4.1 : 3.8;
       const maxRadius = dotSpacing * 0.53;
       const rowStep = dotSpacing * 0.866;
 
@@ -298,11 +303,12 @@ export default function ParticlePortrait({ src = "/assets/kishore.png" }) {
           const baseX = centerX - targetSize * 0.5 + px;
           const baseY = mastheadOffset + py;
 
-          // Load-in radial assembly offset (converges to exact grid alignment!)
+          // Load-in radial assembly offset (skip on orientation/resize rebuilds so portrait stays intact!)
+          const skipSwirl = prefersReducedMotion || assembleInstant;
           const angle = Math.atan2(baseY - (mastheadOffset + targetSize * 0.42), baseX - centerX);
-          const spread = 90 + Math.random() * 260;
-          const initX = prefersReducedMotion ? baseX : baseX + Math.cos(angle) * spread;
-          const initY = prefersReducedMotion ? baseY : baseY + Math.sin(angle) * spread - 30;
+          const spread = isMobile ? 65 + Math.random() * 140 : 90 + Math.random() * 260;
+          const initX = skipSwirl ? baseX : baseX + Math.cos(angle) * spread;
+          const initY = skipSwirl ? baseY : baseY + Math.sin(angle) * spread - 24;
 
           // Smooth scroll dispersion vector
           const driftX = (normX - 0.5) * (isMobile ? 320 : 620) + (Math.random() - 0.5) * 180;
@@ -343,15 +349,32 @@ export default function ParticlePortrait({ src = "/assets/kishore.png" }) {
       if (isDisposed) return;
       loadedImg = img;
       startTime = performance.now();
-      buildParticlesFromImage(img);
+      lastFrameTime = startTime;
+      lastBuildWidth = width;
+      stableHeight = height;
+      hasBuiltOnce = true;
+      buildParticlesFromImage(img, false);
     };
     img.src = src;
 
     const handleResize = () => {
+      const nextWidth = window.innerWidth;
+      const nextHeight = window.innerHeight;
+      const widthChanged = Math.abs(nextWidth - lastBuildWidth) > 24;
+      const isDesktopResize = nextWidth >= 768 && Math.abs(nextHeight - height) > 24;
+
       setSize();
+
+      // Ignore mobile URL-bar height-only resize events so scrolling never explodes/resets the portrait
+      if (!widthChanged && !isDesktopResize) {
+        return;
+      }
+
+      lastBuildWidth = nextWidth;
+      stableHeight = nextHeight;
       initAmbientDust();
       if (loadedImg) {
-        buildParticlesFromImage(loadedImg);
+        buildParticlesFromImage(loadedImg, hasBuiltOnce);
       }
     };
 
@@ -360,6 +383,8 @@ export default function ParticlePortrait({ src = "/assets/kishore.png" }) {
     };
 
     const handlePointerMove = (e) => {
+      // Only activate cursor repulsion for real mouse/pen pointers (prevents stuck touch bubbles on iOS/Android)
+      if (e.pointerType && e.pointerType !== "mouse") return;
       const clientX = e.clientX;
       const clientY = e.clientY;
       if (lastMouseX > -9000) {
@@ -373,29 +398,39 @@ export default function ParticlePortrait({ src = "/assets/kishore.png" }) {
       mouse.active = true;
     };
 
-    const handlePointerLeave = () => {
+    const handlePointerClear = () => {
       mouse.active = false;
       mouse.x = -9999;
       mouse.y = -9999;
+      mouse.vx = 0;
+      mouse.vy = 0;
+      lastMouseX = -9999;
+      lastMouseY = -9999;
     };
 
     window.addEventListener("resize", handleResize);
     window.addEventListener("scroll", handleScroll, { passive: true });
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
-    window.addEventListener("pointerleave", handlePointerLeave);
+    window.addEventListener("pointerleave", handlePointerClear);
+    window.addEventListener("pointercancel", handlePointerClear);
+    window.addEventListener("pointerup", handlePointerClear);
+    window.addEventListener("touchend", handlePointerClear, { passive: true });
 
     const render = (now) => {
       if (isDisposed) return;
       const t = (now - startTime) * 0.001;
-      smoothScroll += (scrollY - smoothScroll) * 0.1;
+      const dt = Math.min(2.4, Math.max(0.5, ((now - lastFrameTime) * 0.06))); // normalized to 60fps frames
+      lastFrameTime = now;
+      smoothScroll += (scrollY - smoothScroll) * Math.min(1, 0.1 * dt);
 
-      const scrollProgress = Math.min(1.8, Math.max(0, smoothScroll / Math.max(height, 620)));
+      const scrollRefHeight = width < 768 ? stableHeight : height;
+      const scrollProgress = Math.min(1.8, Math.max(0, smoothScroll / Math.max(scrollRefHeight, 620)));
 
       ctx.clearRect(0, 0, width, height);
 
       // Subtle deep-navy ambient halo behind subject
       const haloOpacity = Math.max(0.05, 0.2 - scrollProgress * 0.12);
-      const haloY = height * 0.48 - smoothScroll * 0.22;
+      const haloY = (width < 768 ? 290 : height * 0.48) - smoothScroll * 0.22;
       if (haloY > -400 && haloY < height + 400) {
         const grad = ctx.createRadialGradient(
           width * 0.5,
@@ -403,7 +438,7 @@ export default function ParticlePortrait({ src = "/assets/kishore.png" }) {
           20,
           width * 0.5,
           haloY,
-          Math.min(width, height) * 0.5
+          Math.min(width, scrollRefHeight) * 0.52
         );
         grad.addColorStop(0, `rgba(74, 185, 196, ${haloOpacity.toFixed(3)})`);
         grad.addColorStop(0.55, `rgba(18, 60, 96, ${(haloOpacity * 0.42).toFixed(3)})`);
@@ -416,7 +451,7 @@ export default function ParticlePortrait({ src = "/assets/kishore.png" }) {
       for (let i = 0; i < ambientDust.length; i++) {
         const d = ambientDust[i];
         if (!prefersReducedMotion) {
-          d.y -= d.speedY;
+          d.y -= d.speedY * dt;
           if (d.y < -10) {
             d.y = height + 10;
             d.x = Math.random() * width;
@@ -437,15 +472,15 @@ export default function ParticlePortrait({ src = "/assets/kishore.png" }) {
         buckets[b].length = 0;
       }
 
-      const repulseRadius = width < 768 ? 64 : 100;
+      const repulseRadius = 100;
       const repulseRadiusSq = repulseRadius * repulseRadius;
-      const parallaxY = -smoothScroll * 0.2;
-      const settleEase = prefersReducedMotion ? 1 : t < 1.35 ? 0.095 : 0.18;
-      const damping = t < 1.35 ? 0.79 : 0.74;
+      const parallaxY = -smoothScroll * (width < 768 ? 0.16 : 0.2);
+      const settleEase = prefersReducedMotion ? 1 : Math.min(0.32, (t < 1.3 ? 0.12 : 0.2) * dt);
+      const damping = Math.pow(t < 1.3 ? 0.78 : 0.73, dt);
 
       // Gentle whole-portrait levitation (keeps facial features locked razor-sharp together)
-      const floatWholeX = prefersReducedMotion ? 0 : Math.sin(t * 0.58) * 3.2;
-      const floatWholeY = prefersReducedMotion ? 0 : Math.sin(t * 0.92) * 6.5;
+      const floatWholeX = prefersReducedMotion ? 0 : Math.sin(t * 0.58) * (width < 768 ? 2.0 : 3.2);
+      const floatWholeY = prefersReducedMotion ? 0 : Math.sin(t * 0.92) * (width < 768 ? 4.5 : 6.5);
 
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
@@ -528,7 +563,10 @@ export default function ParticlePortrait({ src = "/assets/kishore.png" }) {
       window.removeEventListener("resize", handleResize);
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("pointermove", handlePointerMove);
-      window.removeEventListener("pointerleave", handlePointerLeave);
+      window.removeEventListener("pointerleave", handlePointerClear);
+      window.removeEventListener("pointercancel", handlePointerClear);
+      window.removeEventListener("pointerup", handlePointerClear);
+      window.removeEventListener("touchend", handlePointerClear);
     };
   }, [src]);
 
