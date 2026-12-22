@@ -39,7 +39,7 @@ export default function Home() {
     <section
       id="home"
       ref={heroRef}
-      className="relative min-h-[115vh] flex flex-col justify-between pt-20 sm:pt-24 pb-16 px-5 sm:px-8 lg:px-12"
+      className="relative min-h-[115vh] flex flex-col justify-between pt-[4.75rem] sm:pt-[5.5rem] pb-16 px-5 sm:px-8 lg:px-12"
     >
       {/* Monumental Edge-to-Edge Masthead with letter-by-letter entrance, hover lift, ice sheen & bidirectional scroll velocity */}
       <motion.div
@@ -48,12 +48,12 @@ export default function Home() {
             ? {}
             : { y: titleY, scale: titleScale, opacity: titleOpacity, skewX: titleSkewX }
         }
-        className="w-full text-center pt-2 pb-4 will-change-transform origin-center"
+        className="w-full text-center pt-1 pb-3 will-change-transform origin-center"
       >
         <motion.h1
           aria-label={`${PROFILE.mastheadLeft} ${PROFILE.mastheadRight}`}
           style={reduceMotion ? {} : { letterSpacing: titleLetterSpacing }}
-          className="masthead-title text-[clamp(3.2rem,14.2vw,13.8rem)] whitespace-nowrap leading-[0.86] inline-flex items-center justify-center gap-x-[0.22em]"
+          className="masthead-title text-[clamp(3rem,12vw,11rem)] whitespace-nowrap leading-[0.86] inline-flex items-center justify-center gap-x-[0.22em]"
         >
           {[PROFILE.mastheadLeft, PROFILE.mastheadRight].map((word, wIdx) => (
             <span key={word} aria-hidden="true" className="inline-flex">
